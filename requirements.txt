@@ -1,0 +1,12 @@
+# Python 3.9
+# 설치: pip install -r requirements.txt
+# 코드에서 직접 import하는 패키지만 적었다. 오른쪽은 그 패키지를 쓰는 스크립트.
+
+numpy==1.26.4
+pandas==2.3.3
+opencv-contrib-python==4.11.0.86   # cv2: p1 (mediapipe가 쓰는 것과 같은 패키지)
+mediapipe==0.10.21                 # p1
+pytubefix==11.2.1                  # p1
+tqdm==4.70.1                       # p1
+torch==2.8.0                       # p3, p4
+viser==1.1.1                       # utils/viser_test

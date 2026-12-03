@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS / 에디터
+.DS_Store
+.vscode/
+.idea/
+
+# 원본 영상: 개인정보·저작권 때문에 올리지 않는다
+data/raw_videos/
+*.MOV
+*.mov
+*.mp4
+*.avi
+*.mkv
+
+# 스크립트로 다시 만들 수 있는 산출물
+data/processed/*
+!data/processed/.gitkeep
+data/dataset/
+data/output/
+
+# 가상환경 / 비밀값
+.venv/
+venv/
+.env
+
+# final에서 빼기로 한 파일 보관함 (확인 후 직접 삭제)
+_to_delete/
