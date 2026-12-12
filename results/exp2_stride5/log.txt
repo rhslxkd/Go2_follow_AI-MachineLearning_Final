@@ -1,0 +1,115 @@
+설정: {'name': 'exp2_stride5', 'input': 'traj', 'stride': 5, 'model': 'mlp', 'loss': 'ce', 'train_max_exclude': 10, 'norm': False, 'epochs': 30, 'lr': 0.001, 'batch': 16, 'seeds': [0, 1, 2]}
+[seed 0 fold A] train 1646 창 [824, 557, 45, 41, 179] / val 1813 창 (간격 1)
+    epoch 01 train loss 0.7965 acc 0.752
+    epoch 10 train loss 0.4284 acc 0.857
+    epoch 20 train loss 0.2898 acc 0.905
+    epoch 30 train loss 0.2463 acc 0.918
+  val macro-F1 0.730 acc 0.901
+[seed 0 fold B] train 1618 창 [805, 559, 48, 45, 161] / val 1952 창 (간격 1)
+    epoch 01 train loss 0.8179 acc 0.735
+    epoch 10 train loss 0.3918 acc 0.876
+    epoch 20 train loss 0.3133 acc 0.896
+    epoch 30 train loss 0.2685 acc 0.915
+  val macro-F1 0.641 acc 0.869
+[seed 0 fold C] train 1601 창 [791, 545, 40, 42, 183] / val 2038 창 (간격 1)
+    epoch 01 train loss 0.7818 acc 0.753
+    epoch 10 train loss 0.3886 acc 0.869
+    epoch 20 train loss 0.2949 acc 0.895
+    epoch 30 train loss 0.2360 acc 0.916
+  val macro-F1 0.608 acc 0.839
+[seed 0 fold D] train 1655 창 [846, 545, 37, 40, 187] / val 1769 창 (간격 1)
+    epoch 01 train loss 0.7917 acc 0.745
+    epoch 10 train loss 0.3697 acc 0.882
+    epoch 20 train loss 0.3007 acc 0.903
+    epoch 30 train loss 0.2498 acc 0.918
+  val macro-F1 0.614 acc 0.822
+[seed 0 fold E] train 1524 창 [794, 522, 46, 44, 118] / val 2427 창 (간격 1)
+    epoch 01 train loss 0.8125 acc 0.735
+    epoch 10 train loss 0.3752 acc 0.870
+    epoch 20 train loss 0.2791 acc 0.911
+    epoch 30 train loss 0.2099 acc 0.930
+  val macro-F1 0.606 acc 0.844
+[seed 0 final] train 2011 창 [1015, 682, 54, 53, 207]
+    epoch 01 train loss 0.7396 acc 0.757
+    epoch 10 train loss 0.3661 acc 0.875
+    epoch 20 train loss 0.3030 acc 0.899
+    epoch 30 train loss 0.2430 acc 0.917
+  seed 0: val macro-F1 0.649 / test macro-F1 0.761
+[seed 1 fold A] train 1646 창 [824, 557, 45, 41, 179] / val 1813 창 (간격 1)
+    epoch 01 train loss 0.8246 acc 0.736
+    epoch 10 train loss 0.4218 acc 0.863
+    epoch 20 train loss 0.3218 acc 0.894
+    epoch 30 train loss 0.2566 acc 0.919
+  val macro-F1 0.728 acc 0.884
+[seed 1 fold B] train 1618 창 [805, 559, 48, 45, 161] / val 1952 창 (간격 1)
+    epoch 01 train loss 0.8522 acc 0.718
+    epoch 10 train loss 0.4025 acc 0.867
+    epoch 20 train loss 0.3232 acc 0.898
+    epoch 30 train loss 0.2654 acc 0.910
+  val macro-F1 0.628 acc 0.885
+[seed 1 fold C] train 1601 창 [791, 545, 40, 42, 183] / val 2038 창 (간격 1)
+    epoch 01 train loss 0.8090 acc 0.736
+    epoch 10 train loss 0.3509 acc 0.880
+    epoch 20 train loss 0.2866 acc 0.903
+    epoch 30 train loss 0.2960 acc 0.904
+  val macro-F1 0.608 acc 0.854
+[seed 1 fold D] train 1655 창 [846, 545, 37, 40, 187] / val 1769 창 (간격 1)
+    epoch 01 train loss 0.7709 acc 0.760
+    epoch 10 train loss 0.3880 acc 0.869
+    epoch 20 train loss 0.2992 acc 0.904
+    epoch 30 train loss 0.2386 acc 0.915
+  val macro-F1 0.587 acc 0.828
+[seed 1 fold E] train 1524 창 [794, 522, 46, 44, 118] / val 2427 창 (간격 1)
+    epoch 01 train loss 0.7978 acc 0.747
+    epoch 10 train loss 0.3452 acc 0.882
+    epoch 20 train loss 0.2593 acc 0.925
+    epoch 30 train loss 0.2154 acc 0.920
+  val macro-F1 0.558 acc 0.825
+[seed 1 final] train 2011 창 [1015, 682, 54, 53, 207]
+    epoch 01 train loss 0.7783 acc 0.752
+    epoch 10 train loss 0.3712 acc 0.876
+    epoch 20 train loss 0.3086 acc 0.894
+    epoch 30 train loss 0.2579 acc 0.916
+  seed 1: val macro-F1 0.628 / test macro-F1 0.756
+[seed 2 fold A] train 1646 창 [824, 557, 45, 41, 179] / val 1813 창 (간격 1)
+    epoch 01 train loss 0.7903 acc 0.757
+    epoch 10 train loss 0.4355 acc 0.859
+    epoch 20 train loss 0.2952 acc 0.900
+    epoch 30 train loss 0.2551 acc 0.918
+  val macro-F1 0.658 acc 0.874
+[seed 2 fold B] train 1618 창 [805, 559, 48, 45, 161] / val 1952 창 (간격 1)
+    epoch 01 train loss 0.8282 acc 0.733
+    epoch 10 train loss 0.3945 acc 0.875
+    epoch 20 train loss 0.3291 acc 0.891
+    epoch 30 train loss 0.2836 acc 0.903
+  val macro-F1 0.580 acc 0.833
+[seed 2 fold C] train 1601 창 [791, 545, 40, 42, 183] / val 2038 창 (간격 1)
+    epoch 01 train loss 0.7845 acc 0.750
+    epoch 10 train loss 0.3740 acc 0.874
+    epoch 20 train loss 0.3136 acc 0.891
+    epoch 30 train loss 0.2472 acc 0.913
+  val macro-F1 0.602 acc 0.856
+[seed 2 fold D] train 1655 창 [846, 545, 37, 40, 187] / val 1769 창 (간격 1)
+    epoch 01 train loss 0.7474 acc 0.769
+    epoch 10 train loss 0.3617 acc 0.884
+    epoch 20 train loss 0.3052 acc 0.901
+    epoch 30 train loss 0.2481 acc 0.915
+  val macro-F1 0.612 acc 0.815
+[seed 2 fold E] train 1524 창 [794, 522, 46, 44, 118] / val 2427 창 (간격 1)
+    epoch 01 train loss 0.7446 acc 0.763
+    epoch 10 train loss 0.3553 acc 0.881
+    epoch 20 train loss 0.2688 acc 0.909
+    epoch 30 train loss 0.2347 acc 0.923
+  val macro-F1 0.566 acc 0.839
+[seed 2 final] train 2011 창 [1015, 682, 54, 53, 207]
+    epoch 01 train loss 0.7583 acc 0.753
+    epoch 10 train loss 0.3658 acc 0.880
+    epoch 20 train loss 0.2891 acc 0.904
+    epoch 30 train loss 0.2503 acc 0.919
+  seed 2: val macro-F1 0.622 / test macro-F1 0.719
+
+== exp2_stride5 (시드 [0, 1, 2], 평균±편차) ==
+val  macro-F1 0.633±0.012  acc 0.851
+val  재현율 stop 0.92±0.00 go 0.88±0.02 left 0.24±0.02 right 0.23±0.05 back 0.75±0.03
+test macro-F1 0.745±0.019  acc 0.878  (0.002 ms/창, CPU)
+test 재현율 stop 0.90±0.01 go 0.91±0.02 left 0.53±0.20 right 0.67±0.19 back 0.76±0.13

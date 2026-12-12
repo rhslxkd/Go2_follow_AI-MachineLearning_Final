@@ -1,0 +1,530 @@
+{
+ "event_recall": 0.6315789473684211,
+ "latency_median_s": 0.3501167055685228,
+ "latency_p25_s": 0.1861731688340558,
+ "latency_p75_s": 0.6279871068133823,
+ "early_ratio": 0.16744366744366745,
+ "false_per_min": 6.658445844584459,
+ "n_events": 19,
+ "per_seed_events": [
+  [
+   {
+    "clip": "A2",
+    "cls": "left",
+    "start": 147,
+    "end": 172,
+    "dur_s": 0.8669556518839614,
+    "detected": true,
+    "latency_s": 0.3667889296432144
+   },
+   {
+    "clip": "A2",
+    "cls": "left",
+    "start": 195,
+    "end": 214,
+    "dur_s": 0.6668889629876625,
+    "detected": true,
+    "latency_s": -0.03334444814938313
+   },
+   {
+    "clip": "A3",
+    "cls": "right",
+    "start": 156,
+    "end": 216,
+    "dur_s": 2.034011337112371,
+    "detected": true,
+    "latency_s": 0.33344448149383127
+   },
+   {
+    "clip": "B2",
+    "cls": "left",
+    "start": 144,
+    "end": 171,
+    "dur_s": 0.9336445481827276,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 132,
+    "end": 142,
+    "dur_s": 0.3667889296432144,
+    "detected": true,
+    "latency_s": 0.33344448149383127
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 152,
+    "end": 178,
+    "dur_s": 0.9003001000333445,
+    "detected": true,
+    "latency_s": -0.33344448149383127
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 201,
+    "end": 206,
+    "dur_s": 0.20006668889629878,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 122,
+    "end": 145,
+    "dur_s": 0.8002667555851951,
+    "detected": true,
+    "latency_s": 0.5335111703901301
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 174,
+    "end": 194,
+    "dur_s": 0.7002334111370457,
+    "detected": true,
+    "latency_s": 0.33344448149383127
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 219,
+    "end": 237,
+    "dur_s": 0.6335445148382794,
+    "detected": true,
+    "latency_s": 0.3001000333444482
+   },
+   {
+    "clip": "C3",
+    "cls": "right",
+    "start": 198,
+    "end": 224,
+    "dur_s": 0.9003001000333445,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "C3",
+    "cls": "right",
+    "start": 305,
+    "end": 332,
+    "dur_s": 0.9336445481827276,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "D2",
+    "cls": "left",
+    "start": 136,
+    "end": 198,
+    "dur_s": 2.1007002334111373,
+    "detected": true,
+    "latency_s": 1.4338112704234747
+   },
+   {
+    "clip": "D3",
+    "cls": "right",
+    "start": 119,
+    "end": 138,
+    "dur_s": 0.6668889629876625,
+    "detected": true,
+    "latency_s": 0.6668889629876625
+   },
+   {
+    "clip": "D3",
+    "cls": "right",
+    "start": 166,
+    "end": 211,
+    "dur_s": 1.533844614871624,
+    "detected": true,
+    "latency_s": 0.6002000666888964
+   },
+   {
+    "clip": "D4",
+    "cls": "left",
+    "start": 153,
+    "end": 176,
+    "dur_s": 0.8002667555851951,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E2",
+    "cls": "left",
+    "start": 175,
+    "end": 197,
+    "dur_s": 0.766922307435812,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E2",
+    "cls": "left",
+    "start": 265,
+    "end": 286,
+    "dur_s": 0.7335778592864288,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E3",
+    "cls": "right",
+    "start": 124,
+    "end": 165,
+    "dur_s": 1.4004668222740915,
+    "detected": true,
+    "latency_s": 0.8669556518839614
+   }
+  ],
+  [
+   {
+    "clip": "A2",
+    "cls": "left",
+    "start": 147,
+    "end": 172,
+    "dur_s": 0.8669556518839614,
+    "detected": true,
+    "latency_s": 0.3667889296432144
+   },
+   {
+    "clip": "A2",
+    "cls": "left",
+    "start": 195,
+    "end": 214,
+    "dur_s": 0.6668889629876625,
+    "detected": true,
+    "latency_s": 0.06668889629876626
+   },
+   {
+    "clip": "A3",
+    "cls": "right",
+    "start": 156,
+    "end": 216,
+    "dur_s": 2.034011337112371,
+    "detected": true,
+    "latency_s": 0.3001000333444482
+   },
+   {
+    "clip": "B2",
+    "cls": "left",
+    "start": 144,
+    "end": 171,
+    "dur_s": 0.9336445481827276,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 132,
+    "end": 142,
+    "dur_s": 0.3667889296432144,
+    "detected": true,
+    "latency_s": 0.03334444814938313
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 152,
+    "end": 178,
+    "dur_s": 0.9003001000333445,
+    "detected": true,
+    "latency_s": -0.3001000333444482
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 201,
+    "end": 206,
+    "dur_s": 0.20006668889629878,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 122,
+    "end": 145,
+    "dur_s": 0.8002667555851951,
+    "detected": true,
+    "latency_s": 0.7002334111370457
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 174,
+    "end": 194,
+    "dur_s": 0.7002334111370457,
+    "detected": true,
+    "latency_s": 0.03334444814938313
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 219,
+    "end": 237,
+    "dur_s": 0.6335445148382794,
+    "detected": true,
+    "latency_s": 0.3667889296432144
+   },
+   {
+    "clip": "C3",
+    "cls": "right",
+    "start": 198,
+    "end": 224,
+    "dur_s": 0.9003001000333445,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "C3",
+    "cls": "right",
+    "start": 305,
+    "end": 332,
+    "dur_s": 0.9336445481827276,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "D2",
+    "cls": "left",
+    "start": 136,
+    "end": 198,
+    "dur_s": 2.1007002334111373,
+    "detected": true,
+    "latency_s": 1.4004668222740915
+   },
+   {
+    "clip": "D3",
+    "cls": "right",
+    "start": 119,
+    "end": 138,
+    "dur_s": 0.6668889629876625,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "D3",
+    "cls": "right",
+    "start": 166,
+    "end": 211,
+    "dur_s": 1.533844614871624,
+    "detected": true,
+    "latency_s": -0.3667889296432144
+   },
+   {
+    "clip": "D4",
+    "cls": "left",
+    "start": 153,
+    "end": 176,
+    "dur_s": 0.8002667555851951,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E2",
+    "cls": "left",
+    "start": 175,
+    "end": 197,
+    "dur_s": 0.766922307435812,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E2",
+    "cls": "left",
+    "start": 265,
+    "end": 286,
+    "dur_s": 0.7335778592864288,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E3",
+    "cls": "right",
+    "start": 124,
+    "end": 165,
+    "dur_s": 1.4004668222740915,
+    "detected": true,
+    "latency_s": 0.766922307435812
+   }
+  ],
+  [
+   {
+    "clip": "A2",
+    "cls": "left",
+    "start": 147,
+    "end": 172,
+    "dur_s": 0.8669556518839614,
+    "detected": true,
+    "latency_s": 0.40013337779259756
+   },
+   {
+    "clip": "A2",
+    "cls": "left",
+    "start": 195,
+    "end": 214,
+    "dur_s": 0.6668889629876625,
+    "detected": true,
+    "latency_s": 0.20006668889629878
+   },
+   {
+    "clip": "A3",
+    "cls": "right",
+    "start": 156,
+    "end": 216,
+    "dur_s": 2.034011337112371,
+    "detected": true,
+    "latency_s": 0.2334111370456819
+   },
+   {
+    "clip": "B2",
+    "cls": "left",
+    "start": 144,
+    "end": 171,
+    "dur_s": 0.9336445481827276,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 132,
+    "end": 142,
+    "dur_s": 0.3667889296432144,
+    "detected": true,
+    "latency_s": -0.03334444814938313
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 152,
+    "end": 178,
+    "dur_s": 0.9003001000333445,
+    "detected": true,
+    "latency_s": -0.16672224074691563
+   },
+   {
+    "clip": "B3",
+    "cls": "right",
+    "start": 201,
+    "end": 206,
+    "dur_s": 0.20006668889629878,
+    "detected": true,
+    "latency_s": 0.13337779259753252
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 122,
+    "end": 145,
+    "dur_s": 0.8002667555851951,
+    "detected": true,
+    "latency_s": 0.7335778592864288
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 174,
+    "end": 194,
+    "dur_s": 0.7002334111370457,
+    "detected": true,
+    "latency_s": 0.40013337779259756
+   },
+   {
+    "clip": "C2",
+    "cls": "left",
+    "start": 219,
+    "end": 237,
+    "dur_s": 0.6335445148382794,
+    "detected": true,
+    "latency_s": 0.3667889296432144
+   },
+   {
+    "clip": "C3",
+    "cls": "right",
+    "start": 198,
+    "end": 224,
+    "dur_s": 0.9003001000333445,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "C3",
+    "cls": "right",
+    "start": 305,
+    "end": 332,
+    "dur_s": 0.9336445481827276,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "D2",
+    "cls": "left",
+    "start": 136,
+    "end": 198,
+    "dur_s": 2.1007002334111373,
+    "detected": true,
+    "latency_s": 1.3671223741247083
+   },
+   {
+    "clip": "D3",
+    "cls": "right",
+    "start": 119,
+    "end": 138,
+    "dur_s": 0.6668889629876625,
+    "detected": true,
+    "latency_s": 0.4668222740913638
+   },
+   {
+    "clip": "D3",
+    "cls": "right",
+    "start": 166,
+    "end": 211,
+    "dur_s": 1.533844614871624,
+    "detected": true,
+    "latency_s": 0.8002667555851951
+   },
+   {
+    "clip": "D4",
+    "cls": "left",
+    "start": 153,
+    "end": 176,
+    "dur_s": 0.8002667555851951,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E2",
+    "cls": "left",
+    "start": 175,
+    "end": 197,
+    "dur_s": 0.766922307435812,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E2",
+    "cls": "left",
+    "start": 265,
+    "end": 286,
+    "dur_s": 0.7335778592864288,
+    "detected": false,
+    "latency_s": null
+   },
+   {
+    "clip": "E3",
+    "cls": "right",
+    "start": 124,
+    "end": 165,
+    "dur_s": 1.4004668222740915,
+    "detected": true,
+    "latency_s": 0.8669556518839614
+   }
+  ]
+ ]
+}
