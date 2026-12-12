@@ -9,4 +9,10 @@ mediapipe==0.10.21                 # p1
 pytubefix==11.2.1                  # p1
 tqdm==4.70.1                       # p1
 torch==2.8.0                       # p3, p4
+scikit-learn                       # p3 (macro-F1, 혼동 행렬)
+matplotlib                         # p1_6, p3 (그림)
+mujoco                             # p7 (3D 렌더링)
+robot_descriptions                 # p7 (공개 Go2 모델, 첫 실행 때 내려받음)
+imageio                            # p7 (mp4 저장)
+imageio-ffmpeg                     # p7
 viser==1.1.1                       # utils/viser_test

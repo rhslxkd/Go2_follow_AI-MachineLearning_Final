@@ -1,168 +1,112 @@
-# 입력에 쓰일 feature data를 얻게됨.
+# 데이터셋: 영상마다 '프레임 단위 표'(입력 3종 + 라벨)를 만든다. 1초 창은 p3 에서 이 표로 자른다
+#   라벨: data/labels/clips.csv (구간표) → 프레임마다 라벨. 제외는 -1
+#   입력 (모두 33관절 × xyz):
+#     raw    : MediaPipe 원본 3D (엉덩이 원점)  ← 제공 베이스라인 입력
+#     traj   : 높이 보정 자세 + 복원한 위치(p1_3). 창의 마지막 프레임 위치를 원점으로 옮겨 '지난 1초 동안 얼마나 움직였나'를 담는다
+#     smooth : traj 와 같고 위치에 과거만 쓰는 0.2초 EMA(p1_4)
+#   분할: A~E = 학습(검증은 p3 에서 장소 단위로), F = 테스트 전용. 이름 첫 글자로 나눈다
+#   출력: data/dataset/frames.npz, data/dataset/labels.json
 from pathlib import Path
 import json
-import pandas as pd
 import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-INPUT_DIR = ROOT / "data" / "raw_keypoints"
+KP_DIR = ROOT / "data" / "raw_keypoints"
+PROC_DIR = ROOT / "data" / "processed"
+LABEL_CSV = ROOT / "data" / "labels" / "clips.csv"
 OUTPUT_DIR = ROOT / "data" / "dataset"
 
+CLASSES = ["stop", "go", "left", "right", "back"]     # 혼동 행렬 축 순서도 이 순서
 SEQ_LENGTH = 30
-STRIDE = 15
-VAL_RATIO = 0.2
-SEED = 42
-
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-def load_raw_keypoints(path):
-    if path.suffix == ".npy":
-        # Processed keypoints: (T, 33, 3)
-        motion = np.load(path)
-
-        if motion.ndim == 3 and motion.shape[1:] == (33, 3):
-            return motion
-
-        raise ValueError(f"Invalid processed data shape: {motion.shape}")
-
-    elif path.suffix == ".npz":
-        # Raw keypoints: (T * 33, 6)
-        data = np.load(path, allow_pickle=True)["data"]
-
-        df = pd.DataFrame(
-            data,
-            columns=["frame", "landmark", "x", "y", "z", "visibility"]
-        )
-
-        pts_seq = []
-
-        for _, group in df.groupby("frame"):
-            group = group.sort_values("landmark")
-            pts = group[["x", "y", "z"]].values
-            pts_seq.append(pts)
-
-        return np.array(pts_seq)
-
-def create_sequences(motion):
-    """
-    motion: (T, 33, 3)
-    return: (N, SEQ_LENGTH, 99)
-    """
-    if motion.ndim != 3 or motion.shape[1:] != (33, 3):
-        raise ValueError(f"Invalid motion shape: {motion.shape}")
-
-    if not np.isfinite(motion).all():
-        raise ValueError("Motion contains NaN or Inf")
-
-    sequences = []
-
-    for start in range(0, len(motion) - SEQ_LENGTH + 1, STRIDE):
-        clip = motion[start:start + SEQ_LENGTH]
-        sequences.append(clip.reshape(SEQ_LENGTH, 99))
-
-    return sequences
+MAX_EXCLUDE = 10        # 창 안에 제외 프레임이 이보다 많으면 버림 (평가 창은 항상 이 값. 학습 창은 p3 --train_max_exclude 로 바꿀 수 있음)
+TRAIN_PLACES, TEST_PLACES = "ABCDE", "F"
+NEW_TEST = "GPH"    # 실험을 다 정한 뒤 찍은 테스트 (G: 본인·새 장소·다른 날, P: 다른 사람, H: 약점을 겨냥한 도전 세트). 학습·검증·설정 선택에 쓰지 않음. p3_eval 로만 채점
+HIPS = [23, 24]
 
 
-def split_video_paths(paths, rng):
-    """
-    Split by video, not by individual sequence.
-    """
-    paths = list(paths)
-    rng.shuffle(paths)
+def frame_labels(df, n):
+    lab = np.full(n, -1, np.int64)
+    for _, r in df.iterrows():
+        if r["class"] in CLASSES:
+            lab[r.start_frame:r.end_frame + 1] = CLASSES.index(r["class"])
+    return lab
 
-    if len(paths) < 2:
-        raise ValueError(
-            "Each class needs at least two videos "
-            "for train/validation splitting."
-        )
 
-    n_val = max(1, round(len(paths) * VAL_RATIO))
-    n_val = min(n_val, len(paths) - 1)
+def load_clip(name):
+    d = np.load(KP_DIR / f"{name}.npz", allow_pickle=True)["data"].astype(np.float32)
+    raw = d[:, 2:5].reshape(-1, 33, 3)
+    frames = d[::33, 0].astype(int)
+    assert (frames == np.arange(len(frames))).all(), f"{name}: 빠진 프레임이 있음 → 라벨과 맞추는 코드 필요"
+    traj = np.load(PROC_DIR / f"{name}_traj.npy").astype(np.float32)
+    smooth = np.load(PROC_DIR / f"{name}_smooth.npy").astype(np.float32)
+    # 엉덩이 중심 = 이 프레임의 위치. 창마다 마지막 프레임의 위치를 빼서 쓴다 (p3)
+    root_t = traj[:, HIPS].mean(1)
+    root_s = smooth[:, HIPS].mean(1)
+    # 규칙 분류기용: 몸통 방향(카메라 기준, 0 = 카메라를 봄, ±180 = 등을 보임)
+    vec = (raw[:, 11] - raw[:, 12]) + (raw[:, 23] - raw[:, 24])
+    yaw = np.degrees(np.arctan2(vec[:, 2], vec[:, 0]))    # 등을 보이면 ±180 근처 (과제 클립으로 확인)
+    return raw, traj, smooth, root_t, root_s, yaw.astype(np.float32)
 
-    return paths[n_val:], paths[:n_val]
+
+def window_index(label, stride, max_exclude=MAX_EXCLUDE, horizon=0):
+    """쓸 창들의 마지막 프레임 번호. 창은 [end-29, end], 정답은 label[end + horizon]
+    정답 프레임이나 창의 마지막 프레임이 제외면 버리고, 창 안의 제외 프레임이 max_exclude 개를 넘어도 버린다
+    horizon > 0 이면 '과거 1초로 horizon 프레임 뒤의 동작'을 맞히는 문제가 된다"""
+    ends = np.arange(SEQ_LENGTH - 1, len(label) - horizon, stride)
+    keep = [e for e in ends if label[e] >= 0 and label[e + horizon] >= 0
+            and (label[e - SEQ_LENGTH + 1:e + 1] < 0).sum() <= max_exclude]
+    return np.array(keep, int)
+
+
+def make_windows(clip, ends, kind, yaw=False):
+    """clip: frames.npz 에서 읽은 한 영상, kind: raw / traj / smooth → (N, 30, 99)
+    yaw=True 면 프레임마다 '마지막 프레임 대비 몸통 방향(도)/90' 을 하나 더 붙인다 → (N, 30, 100)
+      어깨·골반 좌표에 이미 있는 방향 정보를, 회전에 맞는 형태(지난 1초 동안 몸통이 몇 도 돌았나)로 꺼낸 것
+      과거 프레임만 쓴다 (창 안의 30프레임). 라벨처럼 미래 프레임이나 기준값(15 deg/s)을 쓰지 않는다"""
+    X = []
+    for e in ends:
+        w = clip[kind][e - SEQ_LENGTH + 1:e + 1].copy()
+        if kind in ("traj", "smooth"):
+            root = clip["root_" + kind][e]
+            w[:, :, 0] -= root[0]   # 좌우
+            w[:, :, 2] -= root[2]   # 앞뒤. 높이(y)는 p1_2 의 바닥 기준 그대로
+        f = w.reshape(SEQ_LENGTH, 99)
+        if yaw:
+            y = clip["yaw"][e - SEQ_LENGTH + 1:e + 1]
+            d = (y - y[-1] + 180.0) % 360.0 - 180.0     # 마지막 프레임 대비, -180~180
+            f = np.concatenate([f, (d / 90.0)[:, None]], 1)
+        X.append(f)
+    return np.asarray(X, np.float32)
 
 
 def build_dataset():
-    rng = np.random.default_rng(SEED)
-
-    class_dirs = sorted(
-        p for p in INPUT_DIR.iterdir() if p.is_dir()
-    )
-
-    if not class_dirs:
-        raise RuntimeError(f"No class folders found: {INPUT_DIR}")
-
-    labels = {
-        class_dir.name: i
-        for i, class_dir in enumerate(class_dirs)
-    }
-
-    X_train, y_train = [], []
-    X_val, y_val = [], []
-
-    for class_dir in class_dirs:
-        label = labels[class_dir.name]
-        # paths = sorted(class_dir.glob("*.npy"))
-        paths = sorted(list(class_dir.glob("*.npz")) +
-    list(class_dir.glob("*.npy")))
-
-        train_paths, val_paths = split_video_paths(paths, rng)
-
-        print(f"\nClass: {class_dir.name}")
-        print(f"  Train videos: {len(train_paths)}")
-        print(f"  Val videos:   {len(val_paths)}")
-
-        for split, selected_paths in [
-            ("train", train_paths),
-            ("val", val_paths),
-        ]:
-            for path in selected_paths:
-                motion = load_raw_keypoints(path)
-                
-                # TODO (Optional):
-                # 1. Design custom input features from motion data
-                #    (e.g., joint angles, distances, or velocities).
-                #
-                # 2. Generate labels directly from motion data
-                #    instead of using folder names.
-                
-                sequences = create_sequences(motion)
-
-                if not sequences:
-                    print(f"  Skipped (too short): {path.name}")
-                    continue
-
-                if split == "train":
-                    X_train.extend(sequences)
-                    y_train.extend([label] * len(sequences))
-                else:
-                    X_val.extend(sequences)
-                    y_val.extend([label] * len(sequences))
-
-    if not X_train or not X_val:
-        raise RuntimeError(
-            "No valid training or validation sequences were created."
-        )
-
-    X_train = np.asarray(X_train, dtype=np.float32)
-    X_val = np.asarray(X_val, dtype=np.float32)
-    y_train = np.asarray(y_train, dtype=np.int64)
-    y_val = np.asarray(y_val, dtype=np.int64)
-
-    np.save(OUTPUT_DIR / "X_train.npy", X_train)
-    np.save(OUTPUT_DIR / "y_train.npy", y_train)
-    np.save(OUTPUT_DIR / "X_val.npy", X_val)
-    np.save(OUTPUT_DIR / "y_val.npy", y_val)
-
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    labels = pd.read_csv(LABEL_CSV)
+    out, summary = {}, []
+    for name in sorted(labels["clip"].unique()):
+        raw, traj, smooth, root_t, root_s, yaw = load_clip(name)
+        lab = frame_labels(labels[labels["clip"] == name], len(raw))
+        for k, v in dict(raw=raw, traj=traj, smooth=smooth, root_traj=root_t, root_smooth=root_s,
+                         yaw=yaw, label=lab).items():
+            out[f"{name}/{k}"] = v
+        split = "test" if name[0] in TEST_PLACES else ("new_test" if name[0] in NEW_TEST else "train")
+        summary.append([name, split] + [(lab == i).sum() for i in range(len(CLASSES))] + [(lab < 0).sum()])
+    np.savez_compressed(OUTPUT_DIR / "frames.npz", **out)
     with open(OUTPUT_DIR / "labels.json", "w", encoding="utf-8") as f:
-        json.dump(labels, f, indent=2, ensure_ascii=False)
+        json.dump({c: i for i, c in enumerate(CLASSES)}, f, indent=2)
+    df = pd.DataFrame(summary, columns=["clip", "split"] + CLASSES + ["exclude"])
+    print(df.groupby("split")[CLASSES + ["exclude"]].sum())
+    print("프레임 수 (창이 아니라 프레임). 저장:", OUTPUT_DIR / "frames.npz")
 
-    print("\nDataset created successfully!")
-    print("X_train:", X_train.shape)
-    print("y_train:", y_train.shape)
-    print("X_val:  ", X_val.shape)
-    print("y_val:  ", y_val.shape)
-    print("Labels: ", labels)
+
+def load_frames():
+    z = np.load(OUTPUT_DIR / "frames.npz")
+    clips = {}
+    for key in z.files:
+        name, k = key.split("/")
+        clips.setdefault(name, {})[k] = z[key]
+    return clips
 
 
 if __name__ == "__main__":
