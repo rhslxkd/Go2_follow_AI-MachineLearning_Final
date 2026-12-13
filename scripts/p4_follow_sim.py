@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 from matplotlib import animation
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from p2_create_dataset import CLASSES, TRAIN_PLACES, load_frames
+from p2_create_dataset import CLASSES, TRAIN_PLACES, RESULTS_DIR, load_frames
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS = 29.99
@@ -279,8 +279,8 @@ def main():
     clips = load_frames()
     v_go, w_turn = train_medians(clips)
     print(f"학습 영상에서 잰 값: 직진 속도 중앙값 {v_go:.2f} m/s, 회전 각속도 중앙값 {w_turn:.0f} deg/s")
-    df = pd.read_csv(a.pred_csv or ROOT / "results" / a.name / f"seed{a.seed}" / "test_pred.csv")
-    out = ROOT / "results" / "follow" / a.mode
+    df = pd.read_csv(a.pred_csv or RESULTS_DIR / a.name / f"seed{a.seed}" / "test_pred.csv")
+    out = RESULTS_DIR / "follow" / a.mode
     for n in a.clips:
         c = clips[n]
         T = len(c["label"])

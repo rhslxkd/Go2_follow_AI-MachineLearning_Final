@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from p2_create_dataset import CLASSES, TRAIN_PLACES, TEST_PLACES, load_frames, window_index
+from p2_create_dataset import CLASSES, TRAIN_PLACES, TEST_PLACES, RESULTS_DIR, load_frames, window_index
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS = 29.99
@@ -75,7 +75,7 @@ def run(clips, names, path):
 
 def main():
     clips = load_frames()
-    out = ROOT / "results" / "rule"
+    out = RESULTS_DIR / "rule"
     (out / "seed0").mkdir(parents=True, exist_ok=True)
     tr = sorted(n for n in clips if n[0] in TRAIN_PLACES)
     te = sorted(n for n in clips if n[0] in "F")

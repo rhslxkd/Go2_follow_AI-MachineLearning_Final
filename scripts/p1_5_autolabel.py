@@ -116,7 +116,7 @@ def to_rows(name, s, lab):
                 y = s["yaw"][a:i] - s["yaw"][a]
                 j = np.argmax(np.abs(y) >= 150) if (np.abs(y) >= 150).any() else np.argmax(np.abs(y))
                 note = f"turn_end={fr[a + j]}"
-            rows.append([name, lab[a], 35, int(fr[a]), int(fr[i - 1]), "self", name[0], note])
+            rows.append([name, lab[a], 35, int(fr[a]), int(fr[i - 1]), "other" if name[0] == "P" else "self", name[0], note])
             a = i
     return rows
 

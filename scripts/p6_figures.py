@@ -19,11 +19,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from p2_create_dataset import CLASSES, TRAIN_PLACES, load_frames
+from p2_create_dataset import CLASSES, TRAIN_PLACES, RESULTS_DIR, LABEL_SET, load_frames
 from p5_events import analyze, FPS
 
 ROOT = Path(__file__).resolve().parent.parent
-RES = ROOT / "results"
+RES = RESULTS_DIR
 FIG = RES / "figures"
 COL = {"stop": "#9e9e9e", "go": "#4c78a8", "left": "#54a24b", "right": "#e45756", "back": "#b279a2",
        "exclude": "#ffffff", "none": "#ffffff"}
@@ -40,6 +40,8 @@ CHAIN = [
     ("exp6_mirror", "E6 mirror", "좌우 반전 증강", "기각"),
     ("exp7_smooth", "E7 smooth", "입력 traj → smooth (0.2초 EMA)", "기각"),
 ]
+if LABEL_SET != "auto":   # 채택/기각은 자동 라벨 결과로 내린 판정. 다른 라벨 세트에서는 결과를 보고 다시 판정한다
+    CHAIN = [(a, b, c, "") for a, b, c, _ in CHAIN]
 MODELS = [("mlp", "MLP"), ("cnn", "1D-CNN"), ("rnn", "RNN"), ("lstm", "LSTM"),
           ("lstm_attn", "LSTM+Attn"), ("transformer", "Transformer")]
 

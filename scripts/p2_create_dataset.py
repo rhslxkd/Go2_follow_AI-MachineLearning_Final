@@ -8,14 +8,24 @@
 #   출력: data/dataset/frames.npz, data/dataset/labels.json
 from pathlib import Path
 import json
+import os
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 KP_DIR = ROOT / "data" / "raw_keypoints"
 PROC_DIR = ROOT / "data" / "processed"
-LABEL_CSV = ROOT / "data" / "labels" / "clips.csv"
-OUTPUT_DIR = ROOT / "data" / "dataset"
+# 라벨 세트: 환경변수 LABEL_SET 으로 고른다. 경로가 통째로 갈라져 두 세트의 결과가 섞이거나 덮어써지지 않는다
+#   auto   (기본) = clips.csv        : 신호 기반 자동 초안 + 사람 검수 7건      → data/dataset, results, checkpoints
+#   manual        = clips_manual.csv : 30개 영상을 프레임 단위로 직접 다시 라벨  → data/dataset_manual, results_manual, checkpoints_manual
+#   예: LABEL_SET=manual python scripts/p3_train.py ...
+LABEL_SET = os.environ.get("LABEL_SET", "auto")
+assert LABEL_SET in ("auto", "manual"), f"LABEL_SET={LABEL_SET} (auto 또는 manual)"
+_SUF = "" if LABEL_SET == "auto" else f"_{LABEL_SET}"
+LABEL_CSV = ROOT / "data" / "labels" / ("clips.csv" if LABEL_SET == "auto" else f"clips_{LABEL_SET}.csv")
+OUTPUT_DIR = ROOT / "data" / f"dataset{_SUF}"
+RESULTS_DIR = ROOT / f"results{_SUF}"
+CKPT_DIR = ROOT / f"checkpoints{_SUF}"
 
 CLASSES = ["stop", "go", "left", "right", "back"]     # 혼동 행렬 축 순서도 이 순서
 SEQ_LENGTH = 30
@@ -97,7 +107,7 @@ def build_dataset():
         json.dump({c: i for i, c in enumerate(CLASSES)}, f, indent=2)
     df = pd.DataFrame(summary, columns=["clip", "split"] + CLASSES + ["exclude"])
     print(df.groupby("split")[CLASSES + ["exclude"]].sum())
-    print("프레임 수 (창이 아니라 프레임). 저장:", OUTPUT_DIR / "frames.npz")
+    print(f"라벨 세트 {LABEL_SET} ({LABEL_CSV.name}). 프레임 수 (창이 아니라 프레임). 저장:", OUTPUT_DIR / "frames.npz")
 
 
 def load_frames():

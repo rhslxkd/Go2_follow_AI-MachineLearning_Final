@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from p2_create_dataset import CLASSES, TRAIN_PLACES, TEST_PLACES, load_frames
+from p2_create_dataset import CLASSES, TRAIN_PLACES, TEST_PLACES, RESULTS_DIR, LABEL_SET, load_frames
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS = 29.99
@@ -72,19 +72,19 @@ def main():
     clips = load_frames()
     places = TRAIN_PLACES if args.split == "val" else TEST_PLACES
     names = sorted(n for n in clips if n[0] in places)
-    print(f"[{args.split}] 회전 사건 분석 (k={args.k} 프레임 연속, 시드 평균)")
+    print(f"[{args.split}] 라벨 세트 {LABEL_SET}: 회전 사건 분석 (k={args.k} 프레임 연속, 시드 평균)")
     print(f"{'실험':16s} {'예측거리':>6s} {'사건 재현율':>10s} {'감지 시점 중앙값(초)':>18s} {'[25%, 75%]':>16s} {'미리 안 비율':>10s} {'가짜 회전/분':>11s}")
     for name in args.names:
-        summ = json.load(open(ROOT / "results" / name / "summary.json"))
+        summ = json.load(open(RESULTS_DIR / name / "summary.json"))
         H = summ["args"].get("horizon", 0)
-        rs = [analyze(ROOT / "results" / name / f"seed{s}" / f"{args.split}_pred.csv", clips, names, H, args.k)
+        rs = [analyze(RESULTS_DIR / name / f"seed{s}" / f"{args.split}_pred.csv", clips, names, H, args.k)
               for s in summ["args"]["seeds"]]
         m = lambda key: float(np.nanmean([r[key] for r in rs]))
         out = {key: m(key) for key in ["event_recall", "latency_median_s", "latency_p25_s", "latency_p75_s",
                                        "early_ratio", "false_per_min"]}
         out["n_events"] = rs[0]["n_events"]
         out["per_seed_events"] = [r["events"] for r in rs]
-        json.dump(out, open(ROOT / "results" / name / f"events_{args.split}.json", "w"), indent=1)
+        json.dump(out, open(RESULTS_DIR / name / f"events_{args.split}.json", "w"), indent=1)
         print(f"{name:16s} {H / FPS:5.2f}s {out['event_recall']:10.2f} {out['latency_median_s']:18.2f} "
               f"   [{out['latency_p25_s']:+.2f}, {out['latency_p75_s']:+.2f}] {out['early_ratio']:10.2f} {out['false_per_min']:11.1f}")
     print(f"회전 사건 수: {out['n_events']}")

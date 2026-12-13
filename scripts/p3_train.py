@@ -17,7 +17,8 @@ import torch.nn as nn
 from sklearn.metrics import confusion_matrix, f1_score, recall_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from p2_create_dataset import CLASSES, MAX_EXCLUDE, TRAIN_PLACES, TEST_PLACES, load_frames, window_index, make_windows
+from p2_create_dataset import (CLASSES, MAX_EXCLUDE, TRAIN_PLACES, TEST_PLACES, LABEL_SET, RESULTS_DIR, CKPT_DIR,
+                               load_frames, window_index, make_windows)
 
 ROOT = Path(__file__).resolve().parent.parent
 C = len(CLASSES)
@@ -266,7 +267,7 @@ def run_once(args, seed, clips, out, log):
     sdir = out / f"seed{seed}"
     sdir.mkdir(exist_ok=True)
     torch.save(dict(state=model.state_dict(), mu=mu, sd=sd, args=vars(args), seed=seed, classes=CLASSES),
-               ROOT / "checkpoints" / f"{args.name}_seed{seed}.pth")
+               CKPT_DIR / f"{args.name}_seed{seed}.pth")
     # 예측 저장: end_frame = 창의 마지막 프레임(예측을 내는 시각). true = 그 창의 정답(label[end + horizon])
     for fname, rows in [("test_pred.csv", [(n, e, yt_, p) for (n, e), yt_, p in zip(meta, yte, pte)]),
                         ("val_pred.csv", val_rows)]:
@@ -302,15 +303,16 @@ def main():
                     help="시드마다 처음부터 다시 학습해 평균·편차를 낸다 (같은 설정에서도 시드로 결과가 흔들리는 폭을 재기 위해)")
     args = ap.parse_args()
 
-    out = ROOT / "results" / args.name
+    out = RESULTS_DIR / args.name
     out.mkdir(parents=True, exist_ok=True)
-    (ROOT / "checkpoints").mkdir(exist_ok=True)
+    CKPT_DIR.mkdir(exist_ok=True)
     logf = open(out / "log.txt", "w", encoding="utf-8")
 
     def log(s):
         print(s)
         logf.write(s + "\n")
 
+    log(f"라벨 세트: {LABEL_SET} → {RESULTS_DIR.name}/{args.name}")
     log(f"설정: {vars(args)}")
     clips = load_frames()
     vals, tests = [], []
@@ -323,7 +325,7 @@ def main():
         return float(np.mean(xs)), float(np.std(xs))
 
     summ = dict(
-        args=vars(args),
+        args=vars(args), label_set=LABEL_SET,
         val_macro_f1=ms([v["macro_f1"] for v in vals]),
         val_acc=ms([v["acc"] for v in vals]),
         val_recall={c: ms([v["recall"][c] for v in vals]) for c in CLASSES},

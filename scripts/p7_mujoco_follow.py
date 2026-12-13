@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from p2_create_dataset import CLASSES, load_frames
+from p2_create_dataset import CLASSES, RESULTS_DIR, load_frames
 from p4_follow_sim import simulate, simulate_replay, simulate_after, train_medians, FPS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -99,8 +99,8 @@ def main():
 
     clips = load_frames()
     v_go, w_turn = train_medians(clips)
-    df = pd.read_csv(ROOT / "results" / a.name / f"seed{a.seed}" / "test_pred.csv")
-    os.makedirs(ROOT / "results" / "videos", exist_ok=True)
+    df = pd.read_csv(RESULTS_DIR / a.name / f"seed{a.seed}" / "test_pred.csv")
+    os.makedirs(RESULTS_DIR / "videos", exist_ok=True)
     for n in a.clips:
         c = clips[n]
         T = len(c["label"])
@@ -119,7 +119,7 @@ def main():
         yaw = -R[:, 2]
         body = head - HEAD * np.stack([np.cos(yaw), np.sin(yaw)], 1)
         speed = np.r_[0, np.linalg.norm(np.diff(body, axis=0), axis=1) * FPS]
-        out = ROOT / "results" / "videos" / f"{n}_label_{a.mode}.mp4"
+        out = RESULTS_DIR / "videos" / f"{n}_label_{a.mode}.mp4"
         writer = imageio.get_writer(out, fps=int(round(FPS)), macro_block_size=1)
         phase = 0.0
         for k in range(len(R)):

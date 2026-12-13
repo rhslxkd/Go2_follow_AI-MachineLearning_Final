@@ -20,6 +20,7 @@ data/raw_videos/
 data/processed/*
 !data/processed/.gitkeep
 data/dataset/
+data/dataset_manual/
 data/output/
 
 # 가상환경 / 비밀값
