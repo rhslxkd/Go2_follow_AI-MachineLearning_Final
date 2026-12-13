@@ -1,0 +1,7 @@
+clip,class,camera_height_cm,start_frame,end_frame,person,location,note
+B3,stop,35,0,86,self,B,manual
+B3,go,35,87,125,self,B,manual
+B3,right,35,126,147,self,B,manual
+B3,go,35,148,252,self,B,manual
+B3,stop,35,253,318,self,B,manual
+B3,exclude,35,319,335,self,B,manual
