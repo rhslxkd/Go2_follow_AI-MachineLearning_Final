@@ -1,0 +1,8 @@
+time_s,label,person_path_m
+1.13,stop,0.0
+2.47,go,0.16
+4.67,right,1.49
+8.07,go,3.78
+8.7,right,4.08
+9.14,go,4.2
+9.6,stop,4.31

@@ -14,5 +14,5 @@ matplotlib                         # p1_6, p3 (그림)
 mujoco                             # p7 (3D 렌더링)
 robot_descriptions                 # p7 (공개 Go2 모델, 첫 실행 때 내려받음)
 imageio                            # p7 (mp4 저장)
-imageio-ffmpeg                     # p7
+imageio-ffmpeg                     # p4·p7 (mp4 저장용 ffmpeg 포함)
 viser==1.1.1                       # utils/viser_test

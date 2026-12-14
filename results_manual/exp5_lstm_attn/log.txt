@@ -1,0 +1,134 @@
+라벨 세트: manual → results_manual/exp5_lstm_attn
+설정: {'name': 'exp5_lstm_attn', 'input': 'traj', 'stride': 5, 'model': 'lstm_attn', 'loss': 'ce', 'train_max_exclude': 10, 'yaw': True, 'horizon': 0, 'mirror': False, 'norm': True, 'epochs': 30, 'lr': 0.001, 'batch': 16, 'seeds': [0, 1, 2]}
+[seed 0 fold A] train 1672 창 [844, 563, 51, 31, 183] / val 1824 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7234 acc 0.821
+    epoch 10 train loss 0.1553 acc 0.947
+    epoch 20 train loss 0.0681 acc 0.978
+    epoch 30 train loss 0.0466 acc 0.987
+  val macro-F1 0.715 acc 0.840
+[seed 0 fold B] train 1641 창 [814, 565, 54, 51, 157] / val 1982 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7520 acc 0.796
+    epoch 10 train loss 0.1360 acc 0.963
+    epoch 20 train loss 0.0381 acc 0.989
+    epoch 30 train loss 0.0243 acc 0.994
+  val macro-F1 0.604 acc 0.861
+[seed 0 fold C] train 1617 창 [771, 574, 43, 44, 185] / val 2099 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7574 acc 0.809
+    epoch 10 train loss 0.1595 acc 0.951
+    epoch 20 train loss 0.1229 acc 0.962
+    epoch 30 train loss 0.0794 acc 0.978
+  val macro-F1 0.566 acc 0.848
+[seed 0 fold D] train 1679 창 [833, 575, 38, 46, 187] / val 1791 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7145 acc 0.825
+    epoch 10 train loss 0.1435 acc 0.955
+    epoch 20 train loss 0.0798 acc 0.973
+    epoch 30 train loss 0.0369 acc 0.987
+  val macro-F1 0.638 acc 0.844
+[seed 0 fold E] train 1547 창 [782, 555, 42, 48, 120] / val 2448 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7453 acc 0.806
+    epoch 10 train loss 0.1414 acc 0.955
+    epoch 20 train loss 0.0703 acc 0.979
+    epoch 30 train loss 0.0428 acc 0.986
+  val macro-F1 0.587 acc 0.860
+[seed 0 final] train 2039 창 [1011, 708, 57, 55, 208]
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.6827 acc 0.819
+    epoch 10 train loss 0.1729 acc 0.944
+    epoch 20 train loss 0.0631 acc 0.978
+    epoch 30 train loss 0.0520 acc 0.986
+  seed 0: val macro-F1 0.635 / test macro-F1 0.728
+[seed 1 fold A] train 1672 창 [844, 563, 51, 31, 183] / val 1824 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7510 acc 0.819
+    epoch 10 train loss 0.1436 acc 0.957
+    epoch 20 train loss 0.0903 acc 0.966
+    epoch 30 train loss 0.0387 acc 0.988
+  val macro-F1 0.613 acc 0.826
+[seed 1 fold B] train 1641 창 [814, 565, 54, 51, 157] / val 1982 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7753 acc 0.808
+    epoch 10 train loss 0.1454 acc 0.951
+    epoch 20 train loss 0.0613 acc 0.980
+    epoch 30 train loss 0.0538 acc 0.984
+  val macro-F1 0.534 acc 0.850
+[seed 1 fold C] train 1617 창 [771, 574, 43, 44, 185] / val 2099 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7802 acc 0.802
+    epoch 10 train loss 0.1468 acc 0.954
+    epoch 20 train loss 0.1004 acc 0.973
+    epoch 30 train loss 0.0881 acc 0.968
+  val macro-F1 0.527 acc 0.845
+[seed 1 fold D] train 1679 창 [833, 575, 38, 46, 187] / val 1791 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7502 acc 0.809
+    epoch 10 train loss 0.1686 acc 0.947
+    epoch 20 train loss 0.0763 acc 0.974
+    epoch 30 train loss 0.0589 acc 0.982
+  val macro-F1 0.635 acc 0.810
+[seed 1 fold E] train 1547 창 [782, 555, 42, 48, 120] / val 2448 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7762 acc 0.809
+    epoch 10 train loss 0.1490 acc 0.959
+    epoch 20 train loss 0.0740 acc 0.975
+    epoch 30 train loss 0.0263 acc 0.991
+  val macro-F1 0.580 acc 0.842
+[seed 1 final] train 2039 창 [1011, 708, 57, 55, 208]
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7242 acc 0.813
+    epoch 10 train loss 0.1528 acc 0.956
+    epoch 20 train loss 0.0709 acc 0.979
+    epoch 30 train loss 0.0269 acc 0.993
+  seed 1: val macro-F1 0.591 / test macro-F1 0.696
+[seed 2 fold A] train 1672 창 [844, 563, 51, 31, 183] / val 1824 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7530 acc 0.814
+    epoch 10 train loss 0.1303 acc 0.961
+    epoch 20 train loss 0.0651 acc 0.978
+    epoch 30 train loss 0.0512 acc 0.982
+  val macro-F1 0.612 acc 0.808
+[seed 2 fold B] train 1641 창 [814, 565, 54, 51, 157] / val 1982 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7859 acc 0.809
+    epoch 10 train loss 0.1287 acc 0.959
+    epoch 20 train loss 0.0644 acc 0.979
+    epoch 30 train loss 0.0300 acc 0.989
+  val macro-F1 0.552 acc 0.869
+[seed 2 fold C] train 1617 창 [771, 574, 43, 44, 185] / val 2099 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7766 acc 0.806
+    epoch 10 train loss 0.1615 acc 0.950
+    epoch 20 train loss 0.0745 acc 0.977
+    epoch 30 train loss 0.0512 acc 0.985
+  val macro-F1 0.561 acc 0.841
+[seed 2 fold D] train 1679 창 [833, 575, 38, 46, 187] / val 1791 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7585 acc 0.814
+    epoch 10 train loss 0.1466 acc 0.952
+    epoch 20 train loss 0.0511 acc 0.985
+    epoch 30 train loss 0.0361 acc 0.986
+  val macro-F1 0.648 acc 0.830
+[seed 2 fold E] train 1547 창 [782, 555, 42, 48, 120] / val 2448 창 (간격 1)
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.7765 acc 0.797
+    epoch 10 train loss 0.1571 acc 0.951
+    epoch 20 train loss 0.0549 acc 0.981
+    epoch 30 train loss 0.0327 acc 0.990
+  val macro-F1 0.559 acc 0.843
+[seed 2 final] train 2039 창 [1011, 708, 57, 55, 208]
+    모델 lstm_attn: 파라미터 47,046개
+    epoch 01 train loss 0.6994 acc 0.822
+    epoch 10 train loss 0.1415 acc 0.959
+    epoch 20 train loss 0.0554 acc 0.984
+    epoch 30 train loss 0.0427 acc 0.988
+  seed 2: val macro-F1 0.591 / test macro-F1 0.699
+
+== exp5_lstm_attn (시드 [0, 1, 2], 평균±편차) ==
+val  macro-F1 0.606±0.021  acc 0.842
+val  재현율 stop 0.91±0.01 go 0.86±0.01 left 0.19±0.02 right 0.18±0.06 back 0.84±0.01
+test macro-F1 0.708±0.015  acc 0.860  (0.017 ms/창, CPU)
+test 재현율 stop 0.92±0.05 go 0.92±0.01 left 0.25±0.11 right 0.64±0.02 back 0.72±0.04

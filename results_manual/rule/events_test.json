@@ -1,0 +1,40 @@
+{
+ "event_recall": 1.0,
+ "latency_median_s": 0.10003334444814939,
+ "latency_p25_s": 0.050016672224074694,
+ "latency_p75_s": 0.13337779259753252,
+ "early_ratio": 0.0,
+ "false_per_min": 18.766748466257667,
+ "n_events": 3,
+ "per_seed_events": [
+  [
+   {
+    "clip": "F2",
+    "cls": "left",
+    "start": 128,
+    "end": 156,
+    "dur_s": 0.9669889963321108,
+    "detected": true,
+    "latency_s": 0.16672224074691563
+   },
+   {
+    "clip": "F2",
+    "cls": "left",
+    "start": 176,
+    "end": 220,
+    "dur_s": 1.5005001667222408,
+    "detected": true,
+    "latency_s": 0.0
+   },
+   {
+    "clip": "F3",
+    "cls": "right",
+    "start": 136,
+    "end": 205,
+    "dur_s": 2.334111370456819,
+    "detected": true,
+    "latency_s": 0.10003334444814939
+   }
+  ]
+ ]
+}

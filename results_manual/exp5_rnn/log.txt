@@ -1,0 +1,134 @@
+라벨 세트: manual → results_manual/exp5_rnn
+설정: {'name': 'exp5_rnn', 'input': 'traj', 'stride': 5, 'model': 'rnn', 'loss': 'ce', 'train_max_exclude': 10, 'yaw': True, 'horizon': 0, 'mirror': False, 'norm': True, 'epochs': 30, 'lr': 0.001, 'batch': 16, 'seeds': [0, 1, 2]}
+[seed 0 fold A] train 1672 창 [844, 563, 51, 31, 183] / val 1824 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7602 acc 0.729
+    epoch 10 train loss 0.8433 acc 0.706
+    epoch 20 train loss 0.2600 acc 0.922
+    epoch 30 train loss 0.1953 acc 0.935
+  val macro-F1 0.603 acc 0.836
+[seed 0 fold B] train 1641 창 [814, 565, 54, 51, 157] / val 1982 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7456 acc 0.745
+    epoch 10 train loss 0.3363 acc 0.884
+    epoch 20 train loss 0.1989 acc 0.934
+    epoch 30 train loss 0.3132 acc 0.901
+  val macro-F1 0.568 acc 0.831
+[seed 0 fold C] train 1617 창 [771, 574, 43, 44, 185] / val 2099 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7850 acc 0.712
+    epoch 10 train loss 0.3063 acc 0.894
+    epoch 20 train loss 0.2674 acc 0.911
+    epoch 30 train loss 0.1977 acc 0.931
+  val macro-F1 0.641 acc 0.865
+[seed 0 fold D] train 1679 창 [833, 575, 38, 46, 187] / val 1791 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7240 acc 0.749
+    epoch 10 train loss 0.3143 acc 0.893
+    epoch 20 train loss 0.2052 acc 0.933
+    epoch 30 train loss 0.1673 acc 0.941
+  val macro-F1 0.560 acc 0.733
+[seed 0 fold E] train 1547 창 [782, 555, 42, 48, 120] / val 2448 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7058 acc 0.759
+    epoch 10 train loss 0.2679 acc 0.912
+    epoch 20 train loss 0.2230 acc 0.929
+    epoch 30 train loss 0.1489 acc 0.950
+  val macro-F1 0.631 acc 0.790
+[seed 0 final] train 2039 창 [1011, 708, 57, 55, 208]
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.6843 acc 0.764
+    epoch 10 train loss 0.2856 acc 0.903
+    epoch 20 train loss 0.2094 acc 0.932
+    epoch 30 train loss 0.1707 acc 0.941
+  seed 0: val macro-F1 0.606 / test macro-F1 0.737
+[seed 1 fold A] train 1672 창 [844, 563, 51, 31, 183] / val 1824 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7409 acc 0.731
+    epoch 10 train loss 0.2814 acc 0.909
+    epoch 20 train loss 0.2095 acc 0.931
+    epoch 30 train loss 0.1768 acc 0.941
+  val macro-F1 0.575 acc 0.812
+[seed 1 fold B] train 1641 창 [814, 565, 54, 51, 157] / val 1982 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7660 acc 0.704
+    epoch 10 train loss 0.2623 acc 0.917
+    epoch 20 train loss 0.1909 acc 0.935
+    epoch 30 train loss 0.1540 acc 0.946
+  val macro-F1 0.596 acc 0.829
+[seed 1 fold C] train 1617 창 [771, 574, 43, 44, 185] / val 2099 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.8097 acc 0.686
+    epoch 10 train loss 0.3307 acc 0.890
+    epoch 20 train loss 0.4030 acc 0.836
+    epoch 30 train loss 0.1949 acc 0.931
+  val macro-F1 0.564 acc 0.845
+[seed 1 fold D] train 1679 창 [833, 575, 38, 46, 187] / val 1791 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7164 acc 0.732
+    epoch 10 train loss 0.2700 acc 0.914
+    epoch 20 train loss 0.1843 acc 0.933
+    epoch 30 train loss 0.1504 acc 0.949
+  val macro-F1 0.558 acc 0.779
+[seed 1 fold E] train 1547 창 [782, 555, 42, 48, 120] / val 2448 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7545 acc 0.722
+    epoch 10 train loss 0.2775 acc 0.909
+    epoch 20 train loss 0.1827 acc 0.944
+    epoch 30 train loss 0.1430 acc 0.954
+  val macro-F1 0.686 acc 0.857
+[seed 1 final] train 2039 창 [1011, 708, 57, 55, 208]
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7072 acc 0.735
+    epoch 10 train loss 0.2963 acc 0.898
+    epoch 20 train loss 0.3563 acc 0.867
+    epoch 30 train loss 0.1750 acc 0.935
+  seed 1: val macro-F1 0.608 / test macro-F1 0.750
+[seed 2 fold A] train 1672 창 [844, 563, 51, 31, 183] / val 1824 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7623 acc 0.724
+    epoch 10 train loss 0.2906 acc 0.903
+    epoch 20 train loss 0.2162 acc 0.925
+    epoch 30 train loss 0.1602 acc 0.950
+  val macro-F1 0.575 acc 0.805
+[seed 2 fold B] train 1641 창 [814, 565, 54, 51, 157] / val 1982 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7377 acc 0.755
+    epoch 10 train loss 0.2759 acc 0.910
+    epoch 20 train loss 0.1953 acc 0.930
+    epoch 30 train loss 0.1312 acc 0.951
+  val macro-F1 0.601 acc 0.843
+[seed 2 fold C] train 1617 창 [771, 574, 43, 44, 185] / val 2099 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7682 acc 0.727
+    epoch 10 train loss 0.3542 acc 0.875
+    epoch 20 train loss 0.2333 acc 0.917
+    epoch 30 train loss 0.1886 acc 0.930
+  val macro-F1 0.593 acc 0.847
+[seed 2 fold D] train 1679 창 [833, 575, 38, 46, 187] / val 1791 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7387 acc 0.753
+    epoch 10 train loss 0.2782 acc 0.904
+    epoch 20 train loss 0.1899 acc 0.934
+    epoch 30 train loss 0.1553 acc 0.948
+  val macro-F1 0.629 acc 0.778
+[seed 2 fold E] train 1547 창 [782, 555, 42, 48, 120] / val 2448 창 (간격 1)
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.7403 acc 0.745
+    epoch 10 train loss 0.2630 acc 0.915
+    epoch 20 train loss 0.2671 acc 0.898
+    epoch 30 train loss 0.1596 acc 0.944
+  val macro-F1 0.689 acc 0.828
+[seed 2 final] train 2039 창 [1011, 708, 57, 55, 208]
+    모델 rnn: 파라미터 10,949개
+    epoch 01 train loss 0.6948 acc 0.773
+    epoch 10 train loss 0.3167 acc 0.889
+    epoch 20 train loss 0.2382 acc 0.920
+    epoch 30 train loss 0.2057 acc 0.927
+  seed 2: val macro-F1 0.617 / test macro-F1 0.703
+
+== exp5_rnn (시드 [0, 1, 2], 평균±편차) ==
+val  macro-F1 0.610±0.005  acc 0.820
+val  재현율 stop 0.86±0.01 go 0.86±0.00 left 0.26±0.01 right 0.20±0.02 back 0.82±0.02
+test macro-F1 0.730±0.020  acc 0.856  (0.006 ms/창, CPU)
+test 재현율 stop 0.89±0.05 go 0.91±0.01 left 0.45±0.06 right 0.52±0.05 back 0.83±0.04

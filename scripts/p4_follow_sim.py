@@ -1,6 +1,6 @@
 # 라벨로 따라가기 (위에서 본 2D 시뮬레이션): 분류기 예측 → 큐 → 가상 Go2
 #   로봇은 사람 위치를 보지 않는다. 오직 분류기가 낸 라벨(큐)만으로 움직인다 → 분류가 틀리면 로봇이 틀리게 움직이는 것이 그대로 보인다
-#   사용: python scripts/p4_follow_sim.py --name exp8_h0 --seed 0 --clips F1 F2 F3 F4 F5
+#   사용: python scripts/p4_follow_sim.py --name exp4_yaw --seed 0 --clips F1 F2 F3 F4 F5
 #   출력: results/follow/{clip}.mp4 (애니메이션), results/follow/{clip}.png (전체 경로), results/follow/queue_{clip}.csv
 #   1) 큐에 넣기: 같은 라벨이 K 프레임 연속, 확신도 CONF 이상일 때만 새 항목 (깜빡임 방지, 과거만 씀)
 #      항목 = (라벨, 그때 사람이 경로를 몇 m 걸었나)
@@ -15,8 +15,15 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import shutil
 import matplotlib
 matplotlib.use("Agg")
+if shutil.which("ffmpeg") is None:      # 시스템 ffmpeg 가 없으면 pip 의 imageio-ffmpeg 에 든 ffmpeg 를 쓴다 (requirements.txt)
+    try:
+        import imageio_ffmpeg
+        matplotlib.rcParams["animation.ffmpeg_path"] = imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        pass
 import matplotlib.pyplot as plt
 from matplotlib import animation
 
@@ -268,7 +275,7 @@ def render(name, truth, pred, conf, X, Z, R, CMD, items, out, video=True):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="exp8_h0")
+    ap.add_argument("--name", default="exp4_yaw")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--clips", nargs="+", default=["F1", "F2", "F3", "F4", "F5"])
     ap.add_argument("--pred_csv", default=None, help="기본: results/{name}/seed{seed}/test_pred.csv")

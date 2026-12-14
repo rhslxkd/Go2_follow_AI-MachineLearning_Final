@@ -27,7 +27,8 @@ RES = RESULTS_DIR
 FIG = RES / "figures"
 COL = {"stop": "#9e9e9e", "go": "#4c78a8", "left": "#54a24b", "right": "#e45756", "back": "#b279a2",
        "exclude": "#ffffff", "none": "#ffffff"}
-FINAL = "exp8_h0"        # 최종 모델 = 실험 5 LSTM 과 같은 설정 (검증 예측까지 저장된 실행)
+FINAL = "exp4_yaw"       # 최종 모델 = E4 MLP (traj + 창 간격 5 + yaw, 정규화 없음). 수동 라벨에서 E5 6종 모두 이보다 낮음
+AHEAD = "exp8_mlp_h15"   # 같은 모델로 정답을 0.5초 뒤 라벨로 (예측 시점 비교)
 
 # (결과 폴더, 그림 이름, 바꾼 것, 채택)
 CHAIN = [
@@ -40,7 +41,18 @@ CHAIN = [
     ("exp6_mirror", "E6 mirror", "좌우 반전 증강", "기각"),
     ("exp7_smooth", "E7 smooth", "입력 traj → smooth (0.2초 EMA)", "기각"),
 ]
-if LABEL_SET != "auto":   # 채택/기각은 자동 라벨 결과로 내린 판정. 다른 라벨 세트에서는 결과를 보고 다시 판정한다
+if LABEL_SET == "manual":   # 수동 라벨 결과로 다시 내린 판정 (12/13). 자동 라벨 판정(위)과 E0~E4 는 같다
+    CHAIN = [
+        ("exp0_baseline", "E0 baseline", "베이스라인 (raw 입력, MLP, 창 간격 15)", "기준"),
+        ("exp1_traj", "E1 traj", "입력 raw → traj (복원 위치, 창 마지막 프레임 기준)", "채택"),
+        ("exp2_stride5", "E2 stride5", "학습 창 간격 15 → 5", "채택"),
+        ("exp3_weighted", "E3 weighted", "클래스 가중 손실", "기각"),
+        ("exp4_yaw", "E4 +yaw", "몸통 방향 특징 추가 (99 → 100)", "채택 (최종)"),
+        ("exp5_lstm", "E5 LSTM", "모델 MLP → LSTM (+입력 표준화)", "기각"),
+        ("exp6_mirror", "E6 mirror", "좌우 반전 증강 (LSTM 기준)", "기각"),
+        ("exp7_smooth", "E7 smooth", "입력 traj → smooth (LSTM 기준)", "기각"),
+    ]
+elif LABEL_SET != "auto":
     CHAIN = [(a, b, c, "") for a, b, c, _ in CHAIN]
 MODELS = [("mlp", "MLP"), ("cnn", "1D-CNN"), ("rnn", "RNN"), ("lstm", "LSTM"),
           ("lstm_attn", "LSTM+Attn"), ("transformer", "Transformer")]
@@ -155,7 +167,7 @@ def fig_models(S):
 
 def event_stats(clips, names):
     out = {}
-    for name, lbl in [("exp8_h0", "model, now (0 s)"), ("exp8_h15", "model, 0.5 s ahead"), ("rule", "rule (no learning)")]:
+    for name, lbl in [(FINAL, "model, now (0 s)"), (AHEAD, "model, 0.5 s ahead"), ("rule", "rule (no learning)")]:
         if not (RES / name / "summary.json").exists():
             continue
         s = json.load(open(RES / name / "summary.json"))
@@ -209,7 +221,7 @@ def fig_timelines(clips):
         conf = np.full(T, np.nan)
         g = m[m["clip"] == n]
         conf[g["end_frame"].to_numpy()] = g["conf"].to_numpy()
-        rows = [("truth", truth), ("model (LSTM)", pm)] + ([("rule", series(r))] if r is not None else [])
+        rows = [("truth", truth), ("model (E4 MLP)", pm)] + ([("rule", series(r))] if r is not None else [])
         fig, ax = plt.subplots(2, 1, figsize=(13, 3.6), sharex=True, gridspec_kw=dict(height_ratios=[len(rows), 1.4]))
         t = np.arange(T) / FPS
         for i, (lbl, s) in enumerate(rows):
@@ -240,7 +252,9 @@ def write_md(S, E):
          "| 실험 | 바꾼 것 | 검증 macro-F1 | 시드별 | 멈춤 | 직진 | 좌 | 우 | 돌아섬 | 테스트 macro-F1 | 판정 |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     rows = CHAIN + [(f"exp5_{m}", f"E5 {lbl}", f"모델 {lbl} (E5 비교)", "") for m, lbl in MODELS if m != "lstm"] + \
-           [("exp8_h15", "E8 0.5s", "정답을 0.5초 뒤 라벨로 (macro-F1 비교 불가)", "확장"), ("rule", "rule", "규칙 분류기 (학습 없음)", "비교 기준")]
+           [("exp5_lstm_nonorm", "E5 LSTM no-norm", "LSTM, 입력 표준화 끔 (원인 분리)", ""),
+            (AHEAD, "E8 0.5s", "최종 모델로 정답을 0.5초 뒤 라벨로 (macro-F1 비교 불가)", "확장"),
+            ("exp8_h15", "E8 0.5s LSTM", "LSTM 으로 정답을 0.5초 뒤 라벨로", "확장"), ("rule", "rule", "규칙 분류기 (학습 없음)", "비교 기준")]
     for n, lbl, ch, ok in rows:
         s = S.get(n)
         if not s:
@@ -260,7 +274,7 @@ def write_md(S, E):
 
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
-    names = [n for n, *_ in CHAIN] + [f"exp5_{m}" for m, _ in MODELS] + ["exp8_h0", "exp8_h15", "rule"]
+    names = [n for n, *_ in CHAIN] + [f"exp5_{m}" for m, _ in MODELS] + ["exp5_lstm_nonorm", "exp8_h0", "exp8_h15", AHEAD, "rule"]
     S = {n: load(n) for n in names}
     print("없는 결과:", [n for n, s in S.items() if s is None] or "없음")
     clips = load_frames()
@@ -273,7 +287,7 @@ def main():
     fig_events(E)
     fig_timelines(clips)
     write_md(S, E)
-    print("저장:", sorted(p.name for p in FIG.glob("*.png")), "+ results/experiments.md")
+    print("저장:", sorted(p.name for p in FIG.glob("*.png")), f"+ {RES.name}/experiments.md")
 
 
 if __name__ == "__main__":

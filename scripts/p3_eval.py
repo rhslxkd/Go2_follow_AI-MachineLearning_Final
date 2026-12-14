@@ -1,5 +1,5 @@
 # 저장된 모델로 채점만 한다 (다시 학습하지 않음). 실험을 다 정한 뒤 찍은 테스트(G, P)용
-#   사용: python scripts/p3_eval.py --name exp8_h0 --places G P H
+#   사용: python scripts/p3_eval.py --name exp4_yaw --places G P H
 #   checkpoints/{name}_seed{s}.pth 를 읽어, places 의 글자마다 따로(G, P, H 를 섞지 않고) 창 간격 1로 예측한다
 #   출력: results/{name}/eval_{글자}/seed{s}/test_pred.csv, summary.json (+ 회전 사건 분석)
 #   주의: 이 결과를 보고 설정을 바꾸지 않는다. 바꾸면 이 영상들은 더 이상 테스트가 아니다

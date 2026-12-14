@@ -82,7 +82,7 @@ def panel(k, truth, pred, conf, cmd, items):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="exp8_h0")
+    ap.add_argument("--name", default="exp4_yaw")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--clips", nargs="+", default=["F2", "F3", "F5"])
     ap.add_argument("--mode", default="after", choices=["after", "replay", "queue"],
