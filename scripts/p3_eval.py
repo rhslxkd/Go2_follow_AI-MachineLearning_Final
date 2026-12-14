@@ -24,7 +24,10 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--places", nargs="+", required=True, help="영상 이름의 첫 글자 (예: G P, 또는 확인용 F)")
     a = ap.parse_args()
-    run = json.load(open(RESULTS_DIR / a.name / "summary.json"))["args"]
+    summ = json.load(open(RESULTS_DIR / a.name / "summary.json"))
+    run = summ["args"]
+    seen = set(summ.get("train_places", "ABCDE")) & set("".join(a.places))
+    assert not seen, f"{sorted(seen)} 는 이 모델의 학습 장소라 채점할 수 없음"
     clips = load_frames()
     for place in "".join(a.places):     # G, P, H 는 성격이 다른 테스트라 점수를 합치지 않는다
         evaluate(a.name, run, clips, place)

@@ -312,7 +312,7 @@ def main():
         print(s)
         logf.write(s + "\n")
 
-    log(f"라벨 세트: {LABEL_SET} → {RESULTS_DIR.name}/{args.name}")
+    log(f"라벨 세트: {LABEL_SET} → {RESULTS_DIR.name}/{args.name}, 학습 장소 {TRAIN_PLACES} (장소 하나 빼기 {len(TRAIN_PLACES)}겹), 테스트 {TEST_PLACES}")
     log(f"설정: {vars(args)}")
     clips = load_frames()
     vals, tests = [], []
@@ -325,7 +325,7 @@ def main():
         return float(np.mean(xs)), float(np.std(xs))
 
     summ = dict(
-        args=vars(args), label_set=LABEL_SET,
+        args=vars(args), label_set=LABEL_SET, train_places=TRAIN_PLACES,
         val_macro_f1=ms([v["macro_f1"] for v in vals]),
         val_acc=ms([v["acc"] for v in vals]),
         val_recall={c: ms([v["recall"][c] for v in vals]) for c in CLASSES},

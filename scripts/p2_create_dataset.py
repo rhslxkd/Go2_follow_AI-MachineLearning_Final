@@ -30,7 +30,11 @@ CKPT_DIR = ROOT / f"checkpoints{_SUF}"
 CLASSES = ["stop", "go", "left", "right", "back"]     # 혼동 행렬 축 순서도 이 순서
 SEQ_LENGTH = 30
 MAX_EXCLUDE = 10        # 창 안에 제외 프레임이 이보다 많으면 버림 (평가 창은 항상 이 값. 학습 창은 p3 --train_max_exclude 로 바꿀 수 있음)
-TRAIN_PLACES, TEST_PLACES = "ABCDE", "F"
+# 학습 장소: 기본 A~E. 환경변수 TRAIN_PLACES 로 바꿀 수 있다 (실험 9: TRAIN_PLACES=ABCDEGH → 본인 데이터 7곳, P 로 채점)
+TRAIN_PLACES = os.environ.get("TRAIN_PLACES", "ABCDE")
+TEST_PLACES = "F"
+assert not set(TRAIN_PLACES) & set(TEST_PLACES), "테스트 장소를 학습에 넣을 수 없음"
+assert "P" not in TRAIN_PLACES, "P(다른 사람)는 테스트 전용"
 NEW_TEST = "GPH"    # 실험을 다 정한 뒤 찍은 테스트 (G: 본인·새 장소·다른 날, P: 다른 사람, H: 약점을 겨냥한 도전 세트). 학습·검증·설정 선택에 쓰지 않음. p3_eval 로만 채점
 HIPS = [23, 24]
 
