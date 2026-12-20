@@ -10,7 +10,7 @@ tqdm==4.70.1                       # p1
 torch==2.8.0                       # p3, p4
 scikit-learn                       # p3 (macro-F1, 혼동 행렬)
 matplotlib                         # p1_6, p3 (그림)
-mujoco                             # p7 (3D 렌더링)
+mujoco==3.3.7                      # p7, p8 (3D 렌더링). Python 3.9 용 빌드가 있는 마지막 버전
 robot_descriptions                 # p7 (공개 Go2 모델, 첫 실행 때 내려받음)
 imageio                            # p7, p8 (mp4 저장)
 pillow                             # p8 (화면 글자)

@@ -13,47 +13,76 @@ conda(Miniconda)로 Python 3.9 환경을 만들고 패키지를 설치한다. �
 ```bash
 conda create -n ai_ml python=3.9 -y
 conda activate ai_ml
+python --version
 pip install -r requirements.txt
 ```
 
-아래 명령은 모두 이 환경에서, 레포 폴더(README가 있는 곳)에서 실행한다.
+`python --version`이 `Python 3.9.x`인지 확인한 뒤 설치한다. 다른 버전이면 numpy 등이 미리 빌드된 파일을 찾지 못해 설치가 실패한다.
+
+아래 명령은 모두 이 환경에서, 레포 폴더(README가 있는 곳)에서 한 줄씩 실행한다.
 
 ## 2. 학습
 
 원본 영상은 레포에 없다. `data/raw_keypoints/`(MediaPipe 관절)에서 시작한다.
 
-```bash
-# 전처리 (1~2분)
-python scripts/p1_2_post_processing.py   # 높이 보정 (끝나면 Viser 뷰어가 뜬다. Ctrl+C 로 종료)
-python scripts/p1_3_trajectory.py        # 위치 복원
-python scripts/p1_4_smoothing.py         # 스무딩 (실험 7 의 입력)
-python scripts/p1_9_new_clips.py         # 테스트 G·P·H·X 전처리 (P 는 전용 거리 환산값)
-python scripts/p1_8_merge_manual.py      # 수동 라벨 합치기 → clips_manual.csv
-python scripts/p2_create_dataset.py      # 데이터셋
+**전처리** (1~2분)
 
-# 최종 모델(실험 4, MLP) 학습과 채점 (몇 분). --model 의 기본값이 mlp
+```bash
+python scripts/p1_2_post_processing.py
+python scripts/p1_3_trajectory.py
+python scripts/p1_4_smoothing.py
+python scripts/p1_9_new_clips.py
+python scripts/p1_8_merge_manual.py
+python scripts/p2_create_dataset.py
+```
+
+| 스크립트 | 하는 일 |
+|---|---|
+| `p1_2_post_processing.py` | 높이 보정. 끝나면 Viser 뷰어가 뜬다. Ctrl+C로 종료하고 다음으로 간다 |
+| `p1_3_trajectory.py` | 위치 복원 |
+| `p1_4_smoothing.py` | 스무딩 (실험 7의 입력) |
+| `p1_9_new_clips.py` | 테스트 G·P·H·X 전처리 (P는 전용 거리 환산값) |
+| `p1_8_merge_manual.py` | 수동 라벨 합치기 → `clips_manual.csv` |
+| `p2_create_dataset.py` | 데이터셋 |
+
+**최종 모델(실험 4, MLP) 학습과 채점** (몇 분)
+
+```bash
 python scripts/p3_train.py --name exp4_yaw --input traj --stride 5 --yaw
-python scripts/p3_eval.py --name exp4_yaw --places G P H X    # 학습에 없던 장소·사람
-python scripts/p5_events.py exp4_yaw --split val              # 회전 사건 지표
-python scripts/p5_failures.py                                 # 실패 분석 → results_manual/failures.md
+python scripts/p3_eval.py --name exp4_yaw --places G P H X
+python scripts/p5_events.py exp4_yaw --split val
+python scripts/p5_failures.py
 ```
 
-실험 0~8 전체를 다시 돌리려면 (맥 CPU에서 약 1.5~2시간, bash 필요. 윈도우는 Git Bash):
+| 스크립트 | 하는 일 |
+|---|---|
+| `p3_train.py` | 5겹 검증과 테스트 F 채점. `--model`의 기본값이 mlp |
+| `p3_eval.py` | 학습에 없던 장소·사람(G, P, H, X) 채점. 재학습 없음 |
+| `p5_events.py` | 회전 사건 지표 |
+| `p5_failures.py` | 실패 분석 수치 → `results_manual/failures.md` |
+
+학습된 모델(`checkpoints_manual/`)이 레포에 있으므로 `p3_train.py`를 건너뛰고 채점만 해도 된다.
+시드는 고정했지만 운영체제에 따라 학습 결과의 소수 셋째 자리가 달라질 수 있다.
+
+**실험 0~8 전체** (맥 CPU에서 약 1.5~2시간. bash가 필요하다. 윈도우는 Git Bash)
 
 ```bash
-bash scripts/run_all.sh manual           # p1_8 → p2 → p3 (실험 0~8) → p5 → p6
+bash scripts/run_all.sh manual
 ```
-
-학습된 모델(`checkpoints_manual/`)이 레포에 있으므로 `p3_train.py` 를 건너뛰고 채점만 해도 된다.
-시드는 고정했지만 운영체제에 따라 학습 결과의 소수 셋째 자리가 달라질 수 있다.
 
 ## 3. 데모
 
 ```bash
-python scripts/p4_follow_sim.py --mode after   # 2D 경로 (results_manual/follow/after/)
-python scripts/p7_mujoco_follow.py             # 3D MuJoCo (results_manual/videos/)
-python scripts/p8_demo.py                      # 데모 영상 (원본 영상 필요: 5번의 드라이브 링크)
+python scripts/p4_follow_sim.py --mode after
+python scripts/p7_mujoco_follow.py
+python scripts/p8_demo.py
 ```
+
+| 스크립트 | 결과 |
+|---|---|
+| `p4_follow_sim.py --mode after` | 2D 경로 (`results_manual/follow/after/`) |
+| `p7_mujoco_follow.py` | 3D MuJoCo (`results_manual/videos/`) |
+| `p8_demo.py` | 데모 영상. 원본 영상이 필요하다 (5번의 드라이브 링크) |
 
 MuJoCo는 렌더링에만 쓴다. 보행은 정해진 트롯 동작이고, 몸통의 이동만 라벨이 결정한다.
 
