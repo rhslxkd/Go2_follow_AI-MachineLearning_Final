@@ -25,6 +25,20 @@ pip install -r requirements.txt
 
 원본 영상은 레포에 없다. `data/raw_keypoints/`(MediaPipe 관절)에서 시작한다.
 
+**(선택) 원본 영상에서 관절 추출부터 다시 하기**
+
+테스트 F의 5개(F1~F5)와 X3의 원본 영상을 [Google Drive](https://drive.google.com/drive/folders/1iLfeiGnYCsaFj-7Ln0PqSISAidFq__Cb)에 올려 두었다. 관절 추출을 직접 해 보려면 먼저 이 영상을 받아야 한다.
+
+1. 드라이브에서 `.MOV` 6개를 받아 `data/raw_videos/`에 넣는다.
+2. `data/raw_keypoints/`에서 `F1.npz`~`F5.npz`와 `X3.npz`를 지우거나 다른 폴더로 옮긴다. `.npz`가 이미 있는 영상은 건너뛰기 때문이다.
+3. 아래를 실행한다. 영상 하나에 1분쯤 걸린다.
+
+```bash
+python scripts/p1_create_raw_keypoints.py
+```
+
+MediaPipe의 출력은 운영체제에 따라 조금 다르다. 윈도우에서 다시 뽑았을 때 프레임 수는 같았고, 화면 좌표는 관절에 따라 화면 크기의 최대 6%까지 달랐다. 보고서의 수치는 레포에 있는 관절 파일 기준이다.
+
 **전처리** (1~2분)
 
 ```bash
@@ -72,6 +86,8 @@ bash scripts/run_all.sh manual
 
 ## 3. 데모
 
+`p8_demo.py`(데모 영상)는 원본 영상이 필요하다. 먼저 [Google Drive](https://drive.google.com/drive/folders/1iLfeiGnYCsaFj-7Ln0PqSISAidFq__Cb)에서 `.MOV` 6개(F1~F5, X3)를 받아 `data/raw_videos/`에 넣는다. `p4_follow_sim.py`와 `p7_mujoco_follow.py`는 영상 없이 실행된다.
+
 ```bash
 python scripts/p4_follow_sim.py --mode after
 python scripts/p7_mujoco_follow.py
@@ -82,7 +98,7 @@ python scripts/p8_demo.py
 |---|---|
 | `p4_follow_sim.py --mode after` | 2D 경로 (`results_manual/follow/after/`) |
 | `p7_mujoco_follow.py` | 3D MuJoCo (`results_manual/videos/`) |
-| `p8_demo.py` | 데모 영상. 원본 영상이 필요하다 (5번의 드라이브 링크) |
+| `p8_demo.py` | 데모 영상 (`results_manual/videos/demo.mp4`). `data/raw_videos/`에 원본 영상이 있어야 한다 |
 
 MuJoCo는 렌더링에만 쓴다. 보행은 정해진 트롯 동작이고, 몸통의 이동만 라벨이 결정한다.
 
@@ -116,11 +132,7 @@ MuJoCo는 렌더링에만 쓴다. 보행은 정해진 트롯 동작이고, 몸�
 | `checkpoints_manual/` | 실험별 학습된 모델 (시드 0, 1, 2) |
 | `results_manual/` | 실험별 요약(summary.json), 혼동 행렬, 그림, experiments.md, failures.md |
 
-원본 영상은 레포에 올리지 않는다(`.gitignore`). 테스트 F의 5개(F1~F5)와 데모의 실패 장면에 쓰는 X3는 [Google Drive](https://drive.google.com/drive/folders/1iLfeiGnYCsaFj-7Ln0PqSISAidFq__Cb)에서 받을 수 있다.
-
-- 받은 `.MOV` 파일을 `data/raw_videos/`에 넣으면 `python scripts/p8_demo.py`로 데모 영상을 다시 만들 수 있다.
-- 관절을 영상에서 다시 뽑으려면 `data/raw_keypoints/`의 해당 `.npz`를 지우고 `python scripts/p1_create_raw_keypoints.py`를 실행한다.
-- 나머지 영상은 공개하지 않고 관절만 올린다. 다른 사람(P)은 동의를 받아 관절만 공개한다.
+원본 영상은 레포에 올리지 않는다(`.gitignore`). 테스트 F의 5개와 데모의 실패 장면에 쓰는 X3만 드라이브로 제공한다(받는 방법은 2번과 3번). 나머지 영상은 공개하지 않고 관절만 올린다. 다른 사람(P)은 동의를 받아 관절만 공개한다.
 
 ## 6. 재현을 위해 고정한 것
 
