@@ -6,6 +6,21 @@ AI & Machine Learning 2분반 Final Project · 20220469 장현수
 5개 클래스(`stop`, `go`, `left`, `right`, `back`) 중 하나로 분류한다.
 예측 라벨은 큐에 쌓이고, 가상의 Go2가 그 라벨만으로 사람을 따라간다.
 
+## 빠른 실행 (최종 모델 하나만)
+
+아래 순서대로 하면 최종 모델(실험 4)의 점수가 나온다. 관절과 라벨은 레포에 들어 있어 영상 없이 실행된다.
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # 윈도우: .venv\Scripts\activate
+pip install -r requirements.txt                     # Python 3.9
+python scripts/p1_8_merge_manual.py                 # 수동 라벨 합치기
+python scripts/p2_create_dataset.py                 # 데이터셋 만들기
+python scripts/p3_train.py --name exp4_yaw --input traj --stride 5 --yaw   # 학습 + 검증 + 테스트 F
+python scripts/p4_follow_sim.py --mode after        # 예측 라벨로 Go2 따라가기 (그림)
+```
+
+`p3_train.py`가 끝나면 검증 macro-F1 0.690 ± 0.008, 테스트 F 0.817 ± 0.013 근처가 출력되고, `results_manual/exp4_yaw/`에 혼동 행렬과 프레임별 예측 라벨이 저장된다. 아래 1~3번은 같은 과정을 단계별로 자세히 적은 것이다.
+
 ## 1. 설치 (Python 3.9)
 
 conda(Miniconda)로 Python 3.9 환경을 만들고 패키지를 설치한다. 윈도우는 Anaconda Prompt에서 실행한다.
