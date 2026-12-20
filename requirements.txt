@@ -6,7 +6,6 @@ numpy==1.26.4
 pandas==2.3.3
 opencv-contrib-python==4.11.0.86   # cv2: p1 (mediapipe가 쓰는 것과 같은 패키지)
 mediapipe==0.10.21                 # p1
-pytubefix==11.2.1                  # p1
 tqdm==4.70.1                       # p1
 torch==2.8.0                       # p3, p4
 scikit-learn                       # p3 (macro-F1, 혼동 행렬)

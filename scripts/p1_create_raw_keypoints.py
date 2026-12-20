@@ -3,7 +3,6 @@ import sys
 import cv2
 import numpy as np
 import pandas as pd
-from pytubefix import YouTube
 import mediapipe as mp
 from tqdm import tqdm
 from glob import glob
@@ -26,25 +25,13 @@ pose_model = mp_pose.Pose(
     min_tracking_confidence=0.5
 )
 
-def download_youtube(url):
-    yt = YouTube(url)
-    name = yt.title.replace(" ", "_").replace("/", "_")
-    filepath = f"{RAW_VIDEO_DIR}/{name}.mp4"
-    yt.streams.filter(file_extension='mp4').first().download(
-        output_path=RAW_VIDEO_DIR,
-        filename=f"{name}.mp4"
-    )
-    print(f"🎬 Downloaded → {filepath}")
-    return filepath, name
-
-
 def extract_3d_keypoints(video_path, dir_path =RAW_KEYPOINT_DIR, name ="Data"):
     cap = cv2.VideoCapture(video_path)
     rot = int(cap.get(cv2.CAP_PROP_ORIENTATION_META)) # 아이폰 세로 영상이면 90
     cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 0)
     pose_model = mp_pose.Pose(static_image_mode = False, model_complexity=2, smooth_landmarks=True, 
                               enable_segmentation=False, min_detection_confidence = 0.5,
-                              min_tracking_confidence=0.5) # 3개 영상마다 새로운 모델 적용
+                              min_tracking_confidence=0.5) # 영상마다 모델을 새로 만든다 (앞 영상의 추적 상태가 넘어오지 않게)
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     fps = cap.get(cv2.CAP_PROP_FPS)
     width = height = 0
@@ -63,7 +50,7 @@ def extract_3d_keypoints(video_path, dir_path =RAW_KEYPOINT_DIR, name ="Data"):
         if not ret:
             break
         if rot == 90:
-            frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE) #90이면 시게방향 90도
+            frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE) # 90이면 시계 방향으로 90도 돌려 세운다
         height, width = frame.shape[:2] # 화면 크기
 
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
@@ -102,32 +89,12 @@ def extract_3d_keypoints(video_path, dir_path =RAW_KEYPOINT_DIR, name ="Data"):
 
     out_path = f"{dir_path}/{name}.npz"
     np.savez(out_path, data=df.to_numpy(),
-             uv=np.array(uv_rows, dtype=np.float32), # 검출 프레임 수,32, 2
+             uv=np.array(uv_rows, dtype=np.float32), # (검출 프레임 수, 33, 2)
              fps=fps, width=width, height=height, # 메타데이터
              total_frames=frame_idx) # 실제로 읽은 프레임 수
-    print(f"📌 Saved 3D keypoints → {out_path}")
+    print(f"Saved 3D keypoints → {out_path}")
 
 def main():
-    # url_list=["https://youtube.com/shorts/fNvA0dU5fZM?si=FFBbj_IprAQ4S_fs",
-    # "https://youtube.com/shorts/rCECyHdKGnA?si=CQ_qbTmh2p0k3oJ3",
-    # "https://youtube.com/shorts/GX6Tl9KtQgE?si=hNApdx7ZNOY_U0su",
-    # 'https://youtube.com/shorts/Xuzazm0VAik?si=2ugZmNk6XtKHCkxe',
-    # "https://youtube.com/shorts/Z5IKezdRTKU?si=n7hRZHvkP2Z809hy",
-    # "https://youtube.com/shorts/-XgnHvuScP8?si=yxnOz7JfpsjHnv7q"]
-    # url_list = ["https://youtube.com/shorts/vl8sBA0oIYU?si=4qZn3gt-5u2hs2YY",
-    #             "https://youtube.com/shorts/xXNFSn_GU7Y?si=xh9T-XFXJxbsSA5I",
-    #             "https://youtube.com/shorts/cakv_6_PTBA?si=gqxtP8QKsfpJGsoY",
-    #             "https://youtube.com/shorts/N62KmR7zN0A?si=vstkCnOmTsC60D1x",
-    #             "https://youtube.com/shorts/3tvVRaFbKKE?si=afZR4ymGQJWGhvRQ"
-    #             ]
-    #url_list=["https://youtube.com/shorts/ogufY7Ak7dU?si=QnjmZOwAR0nAhRn-"]
-    # url_list=["https://youtube.com/shorts/-5LhNSMBrEs?si=2QPPzJ2rRr5jDduz",
-    #           "https://youtube.com/shorts/bT2iY8IjEU0?si=oeAC9nITvjEihN4N",
-    #           "https://youtube.com/shorts/pILmKQe5V94?si=NxizuiMq1_wAk0oW"]
-    # url_list=["https://youtube.com/shorts/636IhyuvN-4?si=mbA9cwv1UcDXlG-_",
-    #           "https://youtube.com/shorts/4Ntle88WdKU?si=CaS2ZVKJzPsHAEHr",
-    #           "https://youtube.com/shorts/p8eMhRdeX4g?si=Rn84gSdaR0aLualY",]
-    # url_list=["https://youtube.com/shorts/ATYX9LAbpdY?si=ZYhnxaaltSJROsCA"]
         for path in sorted(glob(f"{RAW_VIDEO_DIR}/*.MOV")):      # 폴더의 영상을 전부 훑는다
             name = os.path.basename(path)[:-4]
             if os.path.exists(f"{RAW_KEYPOINT_DIR}/{name}.npz"):

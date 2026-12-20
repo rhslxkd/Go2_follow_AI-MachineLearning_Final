@@ -61,7 +61,7 @@ def main():
         L2D = torso_len(P2) # 화면 속 몸통 길이 (px)
         stops = find_stops(L2D)
         if len(stops) != len(gts):
-            print(f"⚠️ {name}: 정지 구간 {len(stops)}개 (예상 {len(gts)}개) → 보정 구간 확인 필요")
+            print(f"[확인] {name}: 정지 구간 {len(stops)}개 (예상 {len(gts)}개) → 보정 구간 확인 필요")
             if not stops:
                 continue
         if len(stops) < len(gts):

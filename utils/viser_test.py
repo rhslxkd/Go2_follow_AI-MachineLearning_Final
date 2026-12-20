@@ -95,7 +95,7 @@ class PoseViser:
                     self._update_frame(seq[t])
                     time.sleep(1 / self.fps)
         except KeyboardInterrupt:
-            print("🛑 Stopped.")
+            print("Stopped.")
 
 
     # ---------------------------------
@@ -192,4 +192,4 @@ class PoseViser:
                     self._update_dual_frame(raw_seq[t], refined_seq[t])
                     time.sleep(1 / self.fps)
         except KeyboardInterrupt:
-            print("🛑 Stopped.")
+            print("Stopped.")
