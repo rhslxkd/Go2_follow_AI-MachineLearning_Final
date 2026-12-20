@@ -8,9 +8,15 @@ AI & Machine Learning 2분반 Final Project · 20220469 장현수
 
 ## 1. 설치 (Python 3.9)
 
+conda(Miniconda)로 Python 3.9 환경을 만들고 패키지를 설치한다. 윈도우는 Anaconda Prompt에서 실행한다.
+
 ```bash
+conda create -n ai_ml python=3.9 -y
+conda activate ai_ml
 pip install -r requirements.txt
 ```
+
+아래 명령은 모두 이 환경에서, 레포 폴더(README가 있는 곳)에서 실행한다.
 
 ## 2. 학습
 
