@@ -9,7 +9,8 @@ __pycache__/
 .idea/
 
 # 원본 영상: 레포에는 올리지 않는다 (테스트 F 와 X3 는 README 의 드라이브 링크)
-data/raw_videos/
+data/raw_videos/*
+!data/raw_videos/.gitkeep
 *.MOV
 *.mov
 *.mp4
