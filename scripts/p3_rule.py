@@ -7,7 +7,7 @@
 #     좌·우회전: |rate| > R   /   직진: v > V   /   그 밖: 멈춤
 #   기준값은 라벨 초안과 같은 값 (V = 0.3 m/s, R = 30 deg/s). 단 라벨은 미래까지 보는 가운데 평활 + 대본 순서 + 사람 검수를 거쳤고,
 #   규칙은 과거 0.5초의 원시 차이만 본다 → 라벨을 그대로 베끼지는 못한다 (그래도 기준값을 공유하므로 규칙에 유리한 비교임을 밝힌다)
-#   출력: results/rule/summary.json, results/rule/seed0/{val_pred.csv, test_pred.csv, metrics.json}  (p5_events, p6_figures 가 읽는 형식)
+#   출력: results/rule/summary.json, results/rule/seed0/{val_pred.csv, test_pred.csv, metrics.json}
 import json
 import sys
 from pathlib import Path

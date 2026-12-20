@@ -1,5 +1,5 @@
 # 3D 렌더링 (MuJoCo): 분류기 라벨 큐대로 움직이는 Go2 + 사람 뼈대
-#   과제 레포 viz_mujoco_follow.py 를 바탕으로, follow()(사람 위치를 보고 따라감)를 라벨 큐 실행(p4_follow_sim.simulate)으로 바꿨다
+#   Go2 는 사람 위치를 보지 않고 라벨 큐로만 움직인다
 #   MuJoCo 는 렌더링 전용: 보행은 정해진 박자의 트롯 동작이고, 몸통의 이동만 라벨이 결정한다 (실제 보행 제어 아님)
 #   사용: python scripts/p7_mujoco_follow.py --clips F2 F3 F5        (첫 실행 때 공개 Go2 모델을 내려받는다)
 #   출력: results/videos/{clip}_label_follow.mp4
@@ -19,7 +19,7 @@ from p2_create_dataset import CLASSES, RESULTS_DIR, load_frames
 from p4_follow_sim import simulate, simulate_replay, simulate_after, train_medians, FPS
 
 ROOT = Path(__file__).resolve().parent.parent
-START_LINE = 1.0      # p1_3 가 뺀 값: 궤적 z + 1 = 카메라 거리
+START_LINE = 1.0      # 궤적 z + 1 = 카메라 거리
 HEAD = 0.29           # Go2 몸통 중심 → 머리 (m). 시작할 때 머리를 카메라 자리에 둔다
 BASE_Z = 0.27
 CADENCE = 2.0

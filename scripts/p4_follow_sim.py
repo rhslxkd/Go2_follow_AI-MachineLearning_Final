@@ -78,7 +78,7 @@ def simulate(clip, pred, conf, v_go, w_turn):
       멈춤 = 로봇이 그 자리의 GAP m 뒤에 오면 정지 (사람이 그 전에 다시 걸으면 취소)
       돌아섬 = 바로 후진 / 멈춤·돌아섬 뒤의 직진 = 바로 다시 출발 (남은 자리 항목은 이어서 실행)"""
     T = len(pred)
-    X, Z = smooth(clip["root_traj"][:, 0], 15), smooth(clip["root_traj"][:, 2], 15) + 1.0   # 카메라 거리 (p1_3 의 1 m 오프셋 복원)
+    X, Z = smooth(clip["root_traj"][:, 0], 15), smooth(clip["root_traj"][:, 2], 15) + 1.0   # 카메라 거리 (1 m 오프셋 복원)
     step = np.hypot(np.diff(X), np.diff(Z))
     step[step < 0.005] = 0.0                                   # 서 있을 때의 위치 떨림(프레임당 0.5 cm 미만)은 걸음으로 치지 않음
     s_p = np.concatenate([[0], np.cumsum(step)])               # 사람이 걸은 경로 길이

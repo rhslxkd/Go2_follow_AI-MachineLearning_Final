@@ -4,7 +4,7 @@
 #   사용: python scripts/p3_eval_p_ownK.py --name exp4_yaw
 #   출력: results_manual/{name}/eval_P_ownK/seed{s}/test_pred.csv, metrics.json, summary.json, cm.png
 #   확인 두 가지를 먼저 한다 (틀리면 멈춤):
-#     1) P 전용 K 로 다시 만든 traj 가 저장된 traj 와 같은가 (이 스크립트의 계산이 p1_9 와 같은지)
+#     1) P 전용 K 로 다시 만든 traj 가 저장된 traj 와 같은가 (계산 검증)
 #     2) 저장된 데이터로 채점하면 기존 eval_P 점수가 그대로 나오는가
 import argparse
 import json

@@ -41,7 +41,7 @@ CHAIN = [
     ("exp6_mirror", "실험 6 mirror", "좌우 반전 증강", "기각"),
     ("exp7_smooth", "실험 7 smooth", "입력 traj → smooth (0.2초 EMA)", "기각"),
 ]
-if LABEL_SET == "manual":   # 수동 라벨 결과로 다시 내린 판정 (12/13). 자동 라벨 판정(위)과 E0~E4 는 같다
+if LABEL_SET == "manual":   # 수동 라벨 결과로 내린 판정. 자동 라벨 판정(위)과 E0~E4 는 같다
     CHAIN = [
         ("exp0_baseline", "실험 0 baseline", "베이스라인 (raw 입력, MLP, 창 간격 15)", "기준"),
         ("exp1_traj", "실험 1 traj", "입력 raw → traj (복원 위치, 창 마지막 프레임 기준)", "채택"),
@@ -263,7 +263,7 @@ def event_stats(clips, names):
         lat = [e["latency_s"] for r in rs for e in r["events"] if e["detected"]]
         out[name] = dict(label=lbl, lat=lat, recall=np.mean([r["event_recall"] for r in rs]),
                          fa=np.mean([r["false_per_min"] for r in rs]), n=rs[0]["n_events"],
-                         med=float(np.mean([r["latency_median_s"] for r in rs])))     # 시드별 중앙값의 평균 (p5_events 와 같은 값)
+                         med=float(np.mean([r["latency_median_s"] for r in rs])))     # 시드별 중앙값의 평균
     return out
 
 

@@ -1,4 +1,4 @@
-# 12/14 새 테스트 영상(G·P·H)과 추가 영상(X) 전처리: p1_2(높이 보정) → p1_3(거리·좌우 복원) → p1_4(스무딩)
+# 추가 테스트 영상(G·P·H·X) 전처리: 높이 보정 → 거리·좌우 복원 → 스무딩
 #   기존 A~F 결과는 건드리지 않고, 이름을 준 영상만 처리한다 (p1_2·p1_3·p1_4 의 함수를 그대로 쓴다)
 #   거리 환산값 K (Z = K / 화면 속 몸통 길이):
 #     본인(G·H·X): 기존 K 그대로 (h_35_wide 의 3 m 정지에서 구한 값. 같은 사람·카메라)
@@ -13,7 +13,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-sys.modules.setdefault("utils.viser_test", types.SimpleNamespace(PoseViser=None))   # p1_2 의 3D 뷰어는 안 띄운다
+sys.modules.setdefault("utils.viser_test", types.SimpleNamespace(PoseViser=None))   # 3D 뷰어는 안 띄운다
 from scripts.p1_2_post_processing import load_raw_keypoints, create_height_corrected_target, export_unity_csv
 from scripts.p1_3_trajectory import load, torso_len, CLIPS, CAL_STOP, START_LINE, HIPS, find_stops, STOPS_GT
 from scripts.p1_4_smoothing import ema, CHOSEN

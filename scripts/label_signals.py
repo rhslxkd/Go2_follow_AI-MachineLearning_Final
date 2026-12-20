@@ -7,7 +7,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KP_DIR = os.path.join(ROOT, "data", "raw_keypoints")
 PROC_DIR = os.path.join(ROOT, "data", "processed")
-START_LINE = 1.0   # p1_3 에서 뺀 값. 카메라 거리 = 저장 Z + 1.0
+START_LINE = 1.0   # 위치 복원 때 뺀 값. 카메라 거리 = 저장 Z + 1.0
 
 
 def centered(x, win, how="mean"):
@@ -24,7 +24,7 @@ def signals(name):
     uv = z["uv"]                               # 화면 좌표 0~1
     traj = np.load(f"{PROC_DIR}/{name}_traj.npy")
     tgt = np.load(f"{PROC_DIR}/{name}_target.npy")
-    move = (traj - tgt)[:, 0]                  # p1_3 가 더한 이동량
+    move = (traj - tgt)[:, 0]                  # 위치 복원에서 더한 이동량
     X = centered(centered(move[:, 0], 9, "median"), 15)
     Z = centered(centered(move[:, 2] + START_LINE, 9, "median"), 15)   # 카메라~사람 거리 (m)
     vx, vz = np.gradient(X) * fps, np.gradient(Z) * fps

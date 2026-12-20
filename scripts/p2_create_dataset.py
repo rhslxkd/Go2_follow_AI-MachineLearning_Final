@@ -3,7 +3,7 @@
 #   입력 (모두 33관절 × xyz):
 #     raw    : MediaPipe 원본 3D (엉덩이 원점)  ← 제공 베이스라인 입력
 #     traj   : 높이 보정 자세 + 복원한 위치(p1_3). 창의 마지막 프레임 위치를 원점으로 옮겨 '지난 1초 동안 얼마나 움직였나'를 담는다
-#     smooth : traj 와 같고 위치에 과거만 쓰는 0.2초 EMA(p1_4)
+#     smooth : traj 와 같고 위치에 과거만 쓰는 0.2초 EMA
 #   분할: A~E = 학습(검증은 p3 에서 장소 단위로), F = 테스트 전용. 이름 첫 글자로 나눈다
 #   출력: data/dataset/frames.npz, data/dataset/labels.json
 from pathlib import Path
@@ -84,7 +84,7 @@ def make_windows(clip, ends, kind, yaw=False):
         if kind in ("traj", "smooth"):
             root = clip["root_" + kind][e]
             w[:, :, 0] -= root[0]   # 좌우
-            w[:, :, 2] -= root[2]   # 앞뒤. 높이(y)는 p1_2 의 바닥 기준 그대로
+            w[:, :, 2] -= root[2]   # 앞뒤. 높이(y)는 바닥 기준 그대로
         f = w.reshape(SEQ_LENGTH, 99)
         if yaw:
             y = clip["yaw"][e - SEQ_LENGTH + 1:e + 1]

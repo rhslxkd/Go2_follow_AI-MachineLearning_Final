@@ -27,7 +27,7 @@ from p7_mujoco_follow import sphere, capsule, BONES, LEGS, HEAD, BASE_Z, CADENCE
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H = 1280, 720
-F_PX = 990.5                 # 초점거리(px). p1_3 에서 보정한 값 (h_35_wide 3 m 정지). 세로 1920 px 영상 기준
+F_PX = 990.5                 # 초점거리(px). 3 m 정지 장면으로 보정한 값. 세로 1920 px 영상 기준
 RAW_H = 1920
 FOVY_CAM = float(np.degrees(2 * np.arctan(RAW_H / 2 / F_PX)))   # 실제 카메라의 세로 화각 (약 88도)
 FOVY_VIEW = 45.0             # 밖에서 볼 때의 화각
@@ -99,7 +99,7 @@ class World:
             for a, b in zip(pts[:-1], pts[1:]):
                 if np.hypot(*(b - a)) > 0.01:
                     capsule(scn, [a[0], a[1], 0.012], [b[0], b[1], 0.012], 0.012, rgba)
-        if human is not None:          # 사람 뼈대 (p7 의 draw_human 과 같은 모양, 투명도만 추가)
+        if human is not None:          # 사람 뼈대 (투명도 조절)
             bone, joint = np.array([1.0, 0.55, 0.1, alpha], np.float32), np.array([0.95, 0.95, 0.95, alpha], np.float32)
             for i, j in BONES:
                 capsule(scn, human[i], human[j], 0.012 if i <= 10 else 0.025, bone)
@@ -289,13 +289,13 @@ def scene_after(world, out, D, v_go, w_turn, title):
     miss = wrong_runs(D["truth"], D["pred"])
     X, Z, R, CMD, items = simulate_after(D["c"], D["pred"], D["conf"], v_go, w_turn)
     R = R.copy()
-    R[T:, 0] -= X[0]          # p4 는 사람의 출발점에서 재생한다. 여기서는 Go2 가 서 있던 자리(카메라)에서 재생한다
+    R[T:, 0] -= X[0]          # Go2 가 서 있던 자리(카메라)에서 재생한다
     R[T:, 1] -= Z[0]          # → 길 모양은 같고, 사람보다 출발 간격(약 2 m)만큼 뒤에서 끝난다
     body, yaw, speed = robot_track(R)
     err, h, pitch = fit_camera(D["name"], D["traj"])
     print(f"{D['name']}: 카메라 높이 {h:.2f} m, 기울기 {pitch:+.1f}도 (2D 관절과의 평균 차이 = 화면 높이의 {err:.1%})")
     eye = fpv_pose(h, pitch)
-    person = np.stack([Z, -X], 1)                  # 바닥 위 사람 위치 (p4 와 같은 0.5초 평균)
+    person = np.stack([Z, -X], 1)                  # 바닥 위 사람 위치 (0.5초 평균)
     f0, f1 = int(2.0 * FPS), int(3.5 * FPS)        # 이 사이에서 실제 영상 → 3D 화면
     frames = video_frames(D["name"])
     for k in range(T):                              # 1) 사람이 걷는다. Go2 는 기다린다 (화면 = Go2 의 눈)
