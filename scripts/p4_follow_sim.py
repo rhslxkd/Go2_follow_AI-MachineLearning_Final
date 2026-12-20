@@ -1,14 +1,13 @@
-# 라벨로 따라가기 (위에서 본 2D 시뮬레이션): 분류기 예측 → 큐 → 가상 Go2
-#   로봇은 사람 위치를 보지 않는다. 오직 분류기가 낸 라벨(큐)만으로 움직인다 → 분류가 틀리면 로봇이 틀리게 움직이는 것이 그대로 보인다
-#   사용: python scripts/p4_follow_sim.py --name exp4_yaw --seed 0 --clips F1 F2 F3 F4 F5
-#   출력: results/follow/{clip}.mp4 (애니메이션), results/follow/{clip}.png (전체 경로), results/follow/queue_{clip}.csv
-#   1) 큐에 넣기: 같은 라벨이 K 프레임 연속, 확신도 CONF 이상일 때만 새 항목 (깜빡임 방지, 과거만 씀)
-#      항목 = (라벨, 그때 사람이 경로를 몇 m 걸었나)
-#   2) 꺼내 쓰기 (시각이 아니라 자리 기준): 로봇은 사람 출발점보다 GAP m 뒤(카메라 자리)에서 출발한다
-#      좌·우회전: 로봇이 사람이 꺾은 자리(경로 길이 + GAP)에 오면 / 멈춤·직진·돌아섬: 로봇이 그 자리의 GAP m 뒤에 오면
-#   3) 명령: 직진 = 속도 V_GO 전진, 회전 = 각속도 W_TURN 으로 돌며 전진, 멈춤 = 정지, 돌아섬 = 후진
-#      V_GO, W_TURN 은 학습 영상(A~E)에서 잰 중앙값. 테스트 영상에서 재지 않는다
-#   라벨에는 크기(몇 도 꺾나)가 없으므로 로봇 경로가 사람 경로에서 벌어진다 → 고칠 대상이 아니라 '라벨 다섯 개로 따라갈 때의 한계'로 보여 준다
+# 라벨로 따라가기 (2D): 분류기 예측 → 큐 → 가상 Go2. Go2 는 사람 위치를 보지 않고 큐의 라벨만으로 움직인다
+#   사용: python scripts/p4_follow_sim.py --name exp4_yaw --seed 0 --clips F1 F2 F3 F4 F5 [--mode replay|queue|after]
+#   출력: results/follow/{mode}/{clip}.mp4, {clip}.png, queue_{clip}.csv
+#   큐: 같은 라벨이 K 프레임 연속이고 확신도가 CONF 이상일 때만 새 항목 (과거 프레임만 씀)
+#   모드: after  = 사람이 다 걸은 뒤, 사람의 출발점에서 큐를 처음부터 실행
+#         replay = 라벨로 만든 경로를 GAP m 뒤에서 따라감
+#         queue  = 큐 항목을 자리 기준으로 실행 (회전은 사람이 꺾은 자리, 나머지는 그 자리의 GAP m 뒤)
+#   명령: go = V_GO 로 전진, left·right = W_TURN 으로 돌며 전진, stop = 정지, back = 후진
+#         V_GO, W_TURN = 학습 영상(A~E)에서 잰 중앙값
+#   라벨에 회전 각도가 없어서 Go2 경로는 사람 경로와 벌어진다
 import argparse
 import sys
 from pathlib import Path

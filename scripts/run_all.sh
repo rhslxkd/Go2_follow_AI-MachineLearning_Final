@@ -23,7 +23,7 @@ $T --name exp6_mirror      --input traj --stride 5  --model lstm --yaw --norm --
 $T --name exp7_smooth      --input smooth --stride 5 --model lstm --yaw --norm
 $T --name exp8_h0          --input traj --stride 5  --model lstm --yaw --norm --horizon 0
 $T --name exp8_h15         --input traj --stride 5  --model lstm --yaw --norm --horizon 15
-$T --name exp8_mlp_h15     --input traj --stride 5  --model mlp --yaw --horizon 15      # 최종 모델(E4 MLP)로 예측 시점 비교
+$T --name exp8_mlp_h15     --input traj --stride 5  --model mlp --yaw --horizon 15      # 최종 모델(실험 4 MLP)로 예측 시점 비교
 python scripts/p3_rule.py
 
 for s in val test; do

@@ -1,5 +1,5 @@
 # 사람 검수 반영: clips_draft.csv 에서 검수로 고친 영상만 구간을 통째로 바꿔 clips.csv 를 만든다
-#   고친 이유는 note 에 남긴다 (보고서 5쪽: 초안 대비 몇 개 영상·몇 프레임을 고쳤나)
+#   고친 이유는 note 에 남긴다
 import os
 import sys
 import numpy as np

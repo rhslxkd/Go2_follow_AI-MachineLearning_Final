@@ -35,7 +35,7 @@ TRAIN_PLACES = os.environ.get("TRAIN_PLACES", "ABCDE")
 TEST_PLACES = "F"
 assert not set(TRAIN_PLACES) & set(TEST_PLACES), "테스트 장소를 학습에 넣을 수 없음"
 assert "P" not in TRAIN_PLACES, "P(다른 사람)는 테스트 전용"
-NEW_TEST = "GPH"    # 실험을 다 정한 뒤 찍은 테스트 (G: 본인·새 장소·다른 날, P: 다른 사람, H: 약점을 겨냥한 도전 세트). 학습·검증·설정 선택에 쓰지 않음. p3_eval 로만 채점
+NEW_TEST = "GPHX"   # 실험을 다 정한 뒤 찍은 테스트 (G: 본인·새 장소·다른 날, P: 다른 사람, H: 약점을 겨냥한 도전 세트, X: 대본 없는 자유 경로·데모용). 학습·검증·설정 선택에 쓰지 않음. p3_eval 로만 채점
 HIPS = [23, 24]
 
 
