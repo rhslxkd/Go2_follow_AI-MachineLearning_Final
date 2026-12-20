@@ -8,7 +8,7 @@ __pycache__/
 .vscode/
 .idea/
 
-# 원본 영상: 개인정보·저작권 때문에 올리지 않는다
+# 원본 영상: 레포에는 올리지 않는다 (테스트 F 와 X3 는 README 의 드라이브 링크)
 data/raw_videos/
 *.MOV
 *.mov

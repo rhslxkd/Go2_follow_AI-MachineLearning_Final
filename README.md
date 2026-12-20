@@ -52,7 +52,7 @@ bash scripts/run_all.sh manual           # p1_8 → p2 → p3 (실험 0~8) → p
 ```bash
 python scripts/p4_follow_sim.py --mode after   # 2D 경로 (results_manual/follow/after/)
 python scripts/p7_mujoco_follow.py             # 3D MuJoCo (results_manual/videos/)
-python scripts/p8_demo.py                      # 데모 영상 (원본 영상 data/raw_videos/ 필요)
+python scripts/p8_demo.py                      # 데모 영상 (원본 영상 필요: 5번의 드라이브 링크)
 ```
 
 MuJoCo는 렌더링에만 쓴다. 보행은 정해진 트롯 동작이고, 몸통의 이동만 라벨이 결정한다.
@@ -87,7 +87,11 @@ MuJoCo는 렌더링에만 쓴다. 보행은 정해진 트롯 동작이고, 몸�
 | `checkpoints_manual/` | 실험별 학습된 모델 (시드 0, 1, 2) |
 | `results_manual/` | 실험별 요약(summary.json), 혼동 행렬, 그림, experiments.md, failures.md |
 
-원본 영상과 데모 영상은 올리지 않는다(`.gitignore`). 다른 사람(P)은 동의를 받아 관절만 공개한다.
+원본 영상은 레포에 올리지 않는다(`.gitignore`). 테스트 F의 5개(F1~F5)와 데모의 실패 장면에 쓰는 X3는 [Google Drive](https://drive.google.com/drive/folders/1iLfeiGnYCsaFj-7Ln0PqSISAidFq__Cb)에서 받을 수 있다.
+
+- 받은 `.MOV` 파일을 `data/raw_videos/`에 넣으면 `python scripts/p8_demo.py`로 데모 영상을 다시 만들 수 있다.
+- 관절을 영상에서 다시 뽑으려면 `data/raw_keypoints/`의 해당 `.npz`를 지우고 `python scripts/p1_create_raw_keypoints.py`를 실행한다.
+- 나머지 영상은 공개하지 않고 관절만 올린다. 다른 사람(P)은 동의를 받아 관절만 공개한다.
 
 ## 6. 재현을 위해 고정한 것
 
